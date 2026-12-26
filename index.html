@@ -1,0 +1,1465 @@
+<!DOCTYPE html>
+<html lang="ar-MA" dir="rtl" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Cinema Stream | السينما فـ دارك بجودة 4K بأحسن ثمن فالمغرب</title>
+  <meta name="description" content="Cinema Stream: اشتراكات Netflix و Prime Video و IPTV 4K بأحسن ثمن فالمغرب. تفعيل فوري، جودة 4K Ultra HD، دعم 24/7 وضمان كامل المدة." />
+  <meta name="theme-color" content="#070B14" />
+
+  <!-- Favicon (Cinema Stream Logo) -->
+  <link rel="icon" type="image/png" href="logo.png" />
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&family=Inter:wght@600;800;900&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            obsidian: '#070B14',
+            neon: '#00E5FF',
+            crimson: '#E50914',
+            prime: '#00A8E1',
+            gold: '#F5C451',
+          },
+          fontFamily: {
+            sans: ['Cairo', 'system-ui', 'sans-serif'],
+            latin: ['Inter', 'Cairo', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+
+  <!-- Custom Styles -->
+  <style>
+    /* =========================================================
+       Cinema Stream — Custom Styles (Complements Tailwind)
+       ========================================================= */
+    :root {
+      --bg: #070b14;
+      --cyan: #00e5ff;
+      --red: #e50914;
+      --blue: #00a8e1;
+      --gold: #f5c451;
+      --ease: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    html { scroll-padding-top: 96px; }
+    body { background: var(--bg); }
+
+    /* ---------- Ambient Aurora Background ---------- */
+    .aurora { position: fixed; inset: 0; z-index: -1; overflow: hidden; pointer-events: none; }
+    .orb {
+      position: absolute; border-radius: 9999px; filter: blur(110px); opacity: 0.35;
+      animation: drift 22s ease-in-out infinite alternate;
+    }
+    .orb-cyan { width: 42vw; height: 42vw; top: -12vw; right: -8vw; background: radial-gradient(circle, var(--cyan), transparent 65%); }
+    .orb-red  { width: 38vw; height: 38vw; top: 38%; left: -14vw; background: radial-gradient(circle, var(--red), transparent 65%); opacity: 0.22; animation-delay: -6s; }
+    .orb-blue { width: 46vw; height: 46vw; bottom: -18vw; right: 20%; background: radial-gradient(circle, var(--blue), transparent 65%); opacity: 0.25; animation-delay: -12s; }
+    .grid-overlay {
+      position: absolute; inset: 0;
+      background-image:
+        linear-gradient(rgba(255,255,255,0.025) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,0.025) 1px, transparent 1px);
+      background-size: 64px 64px;
+      mask-image: radial-gradient(ellipse at 50% 0%, #000 0%, transparent 70%);
+      -webkit-mask-image: radial-gradient(ellipse at 50% 0%, #000 0%, transparent 70%);
+    }
+    @keyframes drift {
+      0%   { transform: translate3d(0, 0, 0) scale(1); }
+      100% { transform: translate3d(4vw, 6vh, 0) scale(1.12); }
+    }
+
+    /* ---------- Gradient Text ---------- */
+    .text-gradient-hero {
+      background: linear-gradient(100deg, #ffffff 0%, var(--cyan) 40%, var(--blue) 70%, #ff4d5a 100%);
+      -webkit-background-clip: text; background-clip: text; color: transparent;
+      background-size: 200% auto; animation: shine 7s linear infinite;
+    }
+    .text-gradient-brand {
+      background: linear-gradient(90deg, var(--cyan), var(--blue));
+      -webkit-background-clip: text; background-clip: text; color: transparent;
+    }
+    @keyframes shine { to { background-position: 200% center; } }
+
+    /* ---------- Glass ---------- */
+    .glass {
+      background: linear-gradient(180deg, rgba(255,255,255,0.06), rgba(255,255,255,0.02));
+      backdrop-filter: blur(18px) saturate(140%);
+      -webkit-backdrop-filter: blur(18px) saturate(140%);
+      border: 1px solid rgba(255,255,255,0.08);
+    }
+
+    /* ---------- Navbar ---------- */
+    .nav-shell {
+      background: rgba(10, 15, 28, 0.45);
+      backdrop-filter: blur(20px) saturate(160%);
+      -webkit-backdrop-filter: blur(20px) saturate(160%);
+      border: 1px solid rgba(255,255,255,0.07);
+      transition: background .4s var(--ease), box-shadow .4s var(--ease), border-color .4s;
+    }
+    #navbar.scrolled .nav-shell {
+      background: rgba(7, 11, 20, 0.78);
+      border-color: rgba(0,229,255,0.14);
+      box-shadow: 0 10px 40px -10px rgba(0,0,0,0.6), 0 0 0 1px rgba(0,229,255,0.04);
+    }
+
+    /* Custom Brand Logo Image & Fallback */
+    .logo-img {
+      width: 40px;
+      height: 40px;
+      border-radius: 11px;
+      object-fit: cover;
+      border: 1px solid rgba(0, 229, 255, 0.35);
+      box-shadow: 0 0 20px -4px rgba(0, 229, 255, 0.55);
+      transition: transform .4s var(--ease), box-shadow .4s var(--ease);
+    }
+    a:hover .logo-img {
+      transform: scale(1.08);
+      box-shadow: 0 0 26px -2px rgba(0, 229, 255, 0.85);
+    }
+    .logo-mark {
+      display: grid; place-items: center; width: 40px; height: 40px; border-radius: 11px; color: #fff;
+      background: linear-gradient(135deg, var(--red), #ff3d6e 45%, var(--cyan));
+      box-shadow: 0 0 22px -2px rgba(0,229,255,0.55), 0 0 30px -6px rgba(229,9,20,0.7);
+      transition: transform .4s var(--ease);
+    }
+    a:hover .logo-mark { transform: rotate(-8deg) scale(1.06); }
+    .logo-mark svg { margin-right: -2px; }
+
+    .nav-link {
+      position: relative; display: block; padding: .5rem .9rem; border-radius: .75rem;
+      font-weight: 600; font-size: .95rem; color: #aeb7c8; transition: color .25s, background .25s;
+    }
+    .nav-link:hover { color: #fff; background: rgba(255,255,255,0.05); }
+    .nav-link::after {
+      content: ""; position: absolute; bottom: 4px; right: 50%; left: 50%; height: 2px; border-radius: 2px;
+      background: linear-gradient(90deg, var(--cyan), var(--blue));
+      transition: right .3s var(--ease), left .3s var(--ease);
+    }
+    .nav-link:hover::after, .nav-link.active::after { right: 28%; left: 28%; }
+    .nav-link.active { color: #fff; }
+
+    .mobile-menu { display: grid; grid-template-rows: 0fr; opacity: 0; transition: grid-template-rows .4s var(--ease), opacity .3s; }
+    .mobile-menu > div { overflow: hidden; min-height: 0; }
+    .mobile-menu.open { grid-template-rows: 1fr; opacity: 1; }
+    .mobile-menu:not(.open) > div { padding-top: 0; padding-bottom: 0; border-width: 0; }
+    .mobile-link {
+      display: flex; align-items: center; gap: .65rem; padding: .8rem .9rem; border-radius: .8rem;
+      font-weight: 700; color: #d6dcea; transition: background .2s;
+    }
+    .mobile-link:hover { background: rgba(255,255,255,0.05); }
+
+    /* ---------- Buttons ---------- */
+    .btn-glow {
+      display: inline-flex; align-items: center; gap: .45rem; padding: .6rem 1.15rem; border-radius: .85rem;
+      font-weight: 800; font-size: .95rem; color: #031018;
+      background: linear-gradient(135deg, var(--cyan), var(--blue));
+      box-shadow: 0 0 0 1px rgba(255,255,255,0.15) inset, 0 8px 30px -6px rgba(0,229,255,0.65);
+      transition: transform .3s var(--ease), box-shadow .3s var(--ease);
+    }
+    .btn-glow:hover { transform: translateY(-2px); box-shadow: 0 0 0 1px rgba(255,255,255,0.25) inset, 0 12px 40px -6px rgba(0,229,255,0.9); }
+
+    .btn-hero {
+      position: relative; display: inline-flex; align-items: center; justify-content: center; gap: .6rem;
+      padding: 1rem 2rem; border-radius: 1.1rem; font-size: 1.1rem; font-weight: 900; color: #fff; overflow: hidden;
+      background: linear-gradient(135deg, var(--red) 0%, #ff2e63 45%, #ff5a3c 100%);
+      box-shadow: 0 0 0 1px rgba(255,255,255,0.15) inset, 0 18px 50px -12px rgba(229,9,20,0.85);
+      transition: transform .35s var(--ease), box-shadow .35s var(--ease);
+    }
+    .btn-hero::before {
+      content: ""; position: absolute; inset: 0; transform: translateX(120%);
+      background: linear-gradient(100deg, transparent 30%, rgba(255,255,255,0.35) 50%, transparent 70%);
+      animation: sweep 3.6s ease-in-out infinite;
+    }
+    .btn-hero:hover { transform: translateY(-3px) scale(1.02); box-shadow: 0 0 0 1px rgba(255,255,255,0.25) inset, 0 24px 60px -12px rgba(229,9,20,1); }
+    @keyframes sweep { 0%, 55% { transform: translateX(120%); } 100% { transform: translateX(-120%); } }
+
+    .btn-ghost {
+      display: inline-flex; align-items: center; gap: .55rem; padding: 1rem 1.6rem; border-radius: 1.1rem;
+      font-weight: 800; color: #e6eaf2; background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.1);
+      backdrop-filter: blur(10px); transition: background .3s, border-color .3s, transform .3s var(--ease);
+    }
+    .btn-ghost:hover { background: rgba(255,255,255,0.08); border-color: rgba(37,211,102,0.45); transform: translateY(-2px); }
+
+    /* ---------- Hero Visual ---------- */
+    .hero-halo {
+      position: absolute; inset: 8% 4% 18%; border-radius: 40px; filter: blur(60px); opacity: .55;
+      background: conic-gradient(from 180deg, var(--cyan), var(--blue), var(--red), #a855f7, var(--cyan));
+      animation: spinHalo 14s linear infinite;
+    }
+    @keyframes spinHalo { to { filter: blur(60px) hue-rotate(360deg); } }
+
+    .screen-frame {
+      position: relative; padding: 10px; border-radius: 30px;
+      background: linear-gradient(160deg, rgba(255,255,255,0.18), rgba(255,255,255,0.03) 40%, rgba(0,229,255,0.15));
+      box-shadow: 0 40px 120px -30px rgba(0,0,0,0.9), inset 0 1px 0 rgba(255,255,255,0.15);
+      animation: floatY 7s ease-in-out infinite;
+    }
+    .screen { position: relative; aspect-ratio: 16 / 10; border-radius: 22px; overflow: hidden; background: #05080f; }
+    .hero-video {
+      position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: 1;
+      opacity: 0; transition: opacity .45s ease;
+    }
+    .hero-video.is-active { opacity: 1; }
+    .screen-scrim {
+      position: absolute; inset: 0; z-index: 2; pointer-events: none;
+      background: linear-gradient(180deg, rgba(4,6,11,0.55) 0%, transparent 32%, transparent 58%, rgba(4,6,11,0.92) 100%);
+    }
+    .mute-btn {
+      display: grid; place-items: center; width: 32px; height: 32px; border-radius: 9999px; color: #fff;
+      background: rgba(7, 11, 20, 0.55); border: 1px solid rgba(255,255,255,0.2); backdrop-filter: blur(8px);
+      transition: transform .25s var(--ease), background .25s;
+    }
+    .mute-btn:hover { transform: scale(1.08); background: rgba(0,229,255,0.25); }
+    .screen-poster {
+      position: absolute; inset: 0;
+      background:
+        radial-gradient(120% 80% at 80% 10%, rgba(0,229,255,0.35), transparent 55%),
+        radial-gradient(90% 70% at 10% 90%, rgba(229,9,20,0.45), transparent 60%),
+        linear-gradient(180deg, #0b1424 0%, #070b14 60%, #04060b 100%);
+    }
+    .screen-poster::after {
+      content: ""; position: absolute; inset: 0;
+      background: linear-gradient(0deg, rgba(4,6,11,0.95) 0%, transparent 45%), radial-gradient(ellipse at center, transparent 50%, rgba(0,0,0,0.55));
+    }
+    .beam { position: absolute; top: -20%; width: 28%; height: 140%; filter: blur(18px); opacity: .45; transform-origin: top; }
+    .beam-1 { right: 18%; background: linear-gradient(180deg, rgba(0,229,255,0.7), transparent 80%); transform: rotate(18deg); animation: beam 6s ease-in-out infinite alternate; }
+    .beam-2 { left: 14%; background: linear-gradient(180deg, rgba(255,77,90,0.6), transparent 80%); transform: rotate(-22deg); animation: beam 7s ease-in-out infinite alternate-reverse; }
+    @keyframes beam { from { opacity: .25; } to { opacity: .6; } }
+    .poster-4k {
+      position: absolute; left: 50%; top: 46%; transform: translate(-50%, -50%);
+      font-size: clamp(5rem, 16vw, 9.5rem); font-weight: 900; letter-spacing: -0.04em; line-height: 1;
+      color: transparent; -webkit-text-stroke: 1.5px rgba(255,255,255,0.14);
+      background: linear-gradient(180deg, rgba(255,255,255,0.12), transparent 80%); -webkit-background-clip: text; background-clip: text;
+    }
+    .chip { padding: 3px 7px; border-radius: 6px; color: #fff; background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.15); backdrop-filter: blur(8px); }
+    .play-btn {
+      position: absolute; left: 50%; top: 46%; transform: translate(-50%, -50%);
+      display: grid; place-items: center; width: 72px; height: 72px; border-radius: 9999px; color: #fff;
+      background: rgba(255,255,255,0.12); border: 1px solid rgba(255,255,255,0.3); backdrop-filter: blur(12px);
+      box-shadow: 0 0 0 0 rgba(0,229,255,0.5); animation: ripple 2.4s infinite; transition: transform .3s var(--ease), background .3s;
+    }
+    .play-btn svg { margin-left: 4px; }
+    .play-btn:hover { transform: translate(-50%, -50%) scale(1.08); background: rgba(0,229,255,0.25); }
+    @keyframes ripple {
+      0% { box-shadow: 0 0 0 0 rgba(0,229,255,0.45); }
+      100% { box-shadow: 0 0 0 26px rgba(0,229,255,0); }
+    }
+    .progress { width: 38%; background: linear-gradient(90deg, var(--red), #ff4d5a); box-shadow: 0 0 12px rgba(229,9,20,0.8); animation: progress 12s linear infinite; }
+    @keyframes progress { from { width: 8%; } to { width: 92%; } }
+    .screen-stand { margin: 14px auto 0; width: 34%; height: 8px; border-radius: 0 0 14px 14px; background: linear-gradient(180deg, rgba(255,255,255,0.12), rgba(255,255,255,0.02)); animation: floatY 7s ease-in-out infinite; }
+
+    .float-card {
+      position: absolute; display: flex; align-items: center; gap: .7rem; padding: .7rem .9rem; border-radius: 1rem;
+      background: rgba(12, 18, 32, 0.7); border: 1px solid rgba(255,255,255,0.1);
+      backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
+      box-shadow: 0 20px 50px -15px rgba(0,0,0,0.8);
+    }
+    .float-a { top: -18px; right: -6px; animation: floatY 6s ease-in-out infinite; }
+    .float-b { bottom: 10px; left: -6px; animation: floatY 6.5s ease-in-out -2s infinite; }
+    @media (min-width: 640px) { .float-a { right: -28px; } .float-b { left: -28px; } }
+    @keyframes floatY { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
+
+    .avatar-xs {
+      display: grid; place-items: center; width: 28px; height: 28px; border-radius: 9999px; font-size: 12px; font-weight: 800; color: #fff;
+      background: linear-gradient(135deg, var(--c1), var(--c2)); border: 2px solid #0c1220;
+    }
+    .device-tag { display: inline-flex; align-items: center; gap: .5rem; font-weight: 700; font-size: .95rem; transition: color .25s; }
+    .device-tag:hover { color: #fff; }
+
+    /* ---------- Section Eyebrow ---------- */
+    .section-eyebrow {
+      display: inline-flex; align-items: center; gap: .45rem; padding: .35rem .9rem; border-radius: 9999px;
+      font-size: .85rem; font-weight: 800; color: var(--cyan);
+      background: rgba(0,229,255,0.08); border: 1px solid rgba(0,229,255,0.22);
+    }
+
+    /* =========================================================
+       OFFER CARDS
+       ========================================================= */
+    .offer-card {
+      --rgb: 0,229,255;
+      position: relative; display: flex; flex-direction: column; border-radius: 28px; padding: 1.75rem;
+      background: linear-gradient(180deg, rgba(255,255,255,0.055), rgba(255,255,255,0.015));
+      backdrop-filter: blur(22px) saturate(150%); -webkit-backdrop-filter: blur(22px) saturate(150%);
+      border: 1px solid rgba(255,255,255,0.07);
+      box-shadow: 0 30px 80px -40px rgba(0,0,0,0.9);
+      transition: transform .5s var(--ease), box-shadow .5s var(--ease), opacity .8s var(--ease), translate .8s var(--ease);
+      isolation: isolate;
+    }
+    @media (min-width: 640px) { .offer-card { padding: 2rem; } }
+    .offer-card::before {
+      content: ""; position: absolute; inset: -1px; border-radius: inherit; padding: 1.5px; pointer-events: none;
+      background: linear-gradient(160deg, rgba(var(--rgb), 0.9), rgba(255,255,255,0.05) 35%, rgba(255,255,255,0.03) 65%, rgba(var(--rgb), 0.5));
+      -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+      -webkit-mask-composite: xor; mask-composite: exclude;
+      opacity: .45; transition: opacity .5s var(--ease);
+    }
+    .offer-card::after {
+      content: ""; position: absolute; inset: 0; border-radius: inherit; z-index: -1; pointer-events: none;
+      background: radial-gradient(90% 55% at 50% -5%, rgba(var(--rgb), 0.22), transparent 70%);
+      opacity: .8; transition: opacity .5s var(--ease);
+    }
+    .offer-card:hover { transform: translateY(-8px); box-shadow: 0 40px 90px -30px rgba(var(--rgb), 0.45), 0 0 0 1px rgba(var(--rgb), 0.08); }
+    .offer-card:hover::before, .offer-card.is-popular::before { opacity: 1; }
+    .offer-card:hover::after { opacity: 1; }
+    .offer-card.is-popular { box-shadow: 0 40px 100px -35px rgba(var(--rgb), 0.55); }
+    @media (min-width: 1024px) { .offer-card.is-popular { margin-top: -18px; margin-bottom: -18px; padding-top: 2.6rem; padding-bottom: 2.6rem; } }
+
+    .popular-ribbon {
+      position: absolute; top: -15px; left: 50%; transform: translateX(-50%); white-space: nowrap;
+      display: inline-flex; align-items: center; gap: .35rem; padding: .4rem 1rem; border-radius: 9999px;
+      font-size: .82rem; font-weight: 900; color: #021018;
+      background: linear-gradient(135deg, var(--cyan), var(--blue));
+      box-shadow: 0 8px 28px -4px rgba(0,229,255,0.8);
+    }
+
+    .brand-tile {
+      display: grid; place-items: center; width: 56px; height: 56px; border-radius: 16px; flex-shrink: 0; overflow: hidden;
+      background: rgba(var(--rgb), 0.12); border: 1px solid rgba(var(--rgb), 0.3); color: var(--accent);
+      box-shadow: 0 0 30px -8px rgba(var(--rgb), 0.8), inset 0 1px 0 rgba(255,255,255,0.08);
+    }
+    .brand-logo {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: inherit;
+      display: block;
+    }
+    .brand-fallback {
+      display: none;
+      place-items: center;
+      width: 100%;
+      height: 100%;
+    }
+
+    /* Duration Segmented Control */
+    .duration-group {
+      display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 4px; padding: 4px; border-radius: 14px;
+      background: rgba(0,0,0,0.35); border: 1px solid rgba(255,255,255,0.06);
+    }
+    .pill {
+      position: relative; padding: .6rem .2rem; border-radius: 10px; font-size: .8rem; font-weight: 800; line-height: 1.2;
+      color: #9aa4b8; white-space: nowrap; transition: color .25s, background .35s var(--ease), box-shadow .35s var(--ease), transform .2s;
+    }
+    @media (min-width: 640px) { .pill { font-size: .86rem; } }
+    @media (max-width: 420px) { .duration-group { gap: 3px; padding: 3px; } .pill { font-size: .72rem; padding: .6rem 0; } }
+    .pill:hover { color: #fff; background: rgba(255,255,255,0.05); }
+    .pill:active { transform: scale(.96); }
+    .pill:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+    .pill[aria-checked="true"] {
+      color: var(--pill-text); background: var(--grad);
+      box-shadow: 0 6px 22px -6px rgba(var(--rgb), 0.9), inset 0 1px 0 rgba(255,255,255,0.3);
+    }
+    .pill-save {
+      position: absolute; top: -9px; left: 50%; transform: translateX(-50%); padding: 1px 6px; border-radius: 9999px;
+      font-size: 9.5px; font-weight: 900; color: #1a1203; background: var(--gold); box-shadow: 0 2px 10px rgba(245,196,81,0.5);
+    }
+
+    /* Price */
+    .price-wrap { transition: transform .45s var(--ease), filter .45s var(--ease), opacity .45s; }
+    .price-wrap.swap { animation: priceSwap .5s var(--ease); }
+    @keyframes priceSwap {
+      0% { transform: translateY(0); filter: blur(0); opacity: 1; }
+      35% { transform: translateY(8px) scale(.96); filter: blur(4px); opacity: .35; }
+      100% { transform: translateY(0) scale(1); filter: blur(0); opacity: 1; }
+    }
+    .price-num {
+      font-family: 'Inter', 'Cairo', sans-serif; font-weight: 900; letter-spacing: -0.03em; line-height: 1;
+      background: linear-gradient(180deg, #fff 30%, rgba(var(--rgb), 0.95) 140%);
+      -webkit-background-clip: text; background-clip: text; color: transparent;
+      text-shadow: 0 0 40px rgba(var(--rgb), 0.25);
+    }
+    .save-badge {
+      display: inline-flex; align-items: center; gap: .25rem; padding: .15rem .55rem; border-radius: 9999px; font-size: .75rem; font-weight: 800;
+      color: #34d399; background: rgba(52,211,153,0.1); border: 1px solid rgba(52,211,153,0.25);
+      transition: opacity .3s, transform .3s var(--ease);
+    }
+    .save-badge.hidden-soft { opacity: 0; transform: scale(.85); }
+
+    .feature-check {
+      display: grid; place-items: center; width: 22px; height: 22px; border-radius: 9999px; flex-shrink: 0;
+      background: rgba(var(--rgb), 0.15); color: var(--accent); box-shadow: 0 0 12px -2px rgba(var(--rgb), 0.6);
+    }
+
+    .btn-order {
+      position: relative; display: flex; align-items: center; justify-content: center; gap: .6rem; width: 100%;
+      padding: 1rem 1.2rem; border-radius: 1rem; font-size: 1.05rem; font-weight: 900; overflow: hidden;
+      color: var(--pill-text); background: var(--grad);
+      box-shadow: 0 0 0 1px rgba(255,255,255,0.15) inset, 0 14px 40px -12px rgba(var(--rgb), 0.9);
+      transition: transform .3s var(--ease), box-shadow .3s var(--ease);
+    }
+    .btn-order::before {
+      content: ""; position: absolute; inset: 0; transform: translateX(120%);
+      background: linear-gradient(100deg, transparent 30%, rgba(255,255,255,0.4) 50%, transparent 70%);
+      transition: transform .8s var(--ease);
+    }
+    .btn-order:hover { transform: translateY(-2px); box-shadow: 0 0 0 1px rgba(255,255,255,0.25) inset, 0 20px 50px -12px rgba(var(--rgb), 1); }
+    .btn-order:hover::before { transform: translateX(-120%); }
+
+    /* ---------- Feature Cards ---------- */
+    .feature-card {
+      position: relative; padding: 1.8rem; border-radius: 24px; overflow: hidden;
+      background: linear-gradient(180deg, rgba(255,255,255,0.05), rgba(255,255,255,0.015));
+      border: 1px solid rgba(255,255,255,0.07); backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px);
+      transition: transform .5s var(--ease), border-color .5s, box-shadow .5s var(--ease), opacity .8s var(--ease), translate .8s var(--ease);
+    }
+    .feature-card::after {
+      content: ""; position: absolute; width: 220px; height: 220px; top: -110px; left: -60px; border-radius: 9999px; pointer-events: none;
+      background: radial-gradient(circle, rgba(var(--accent), 0.28), transparent 70%); opacity: .5; transition: opacity .5s;
+    }
+    .feature-card:hover { transform: translateY(-6px); border-color: rgba(var(--accent), 0.4); box-shadow: 0 30px 70px -30px rgba(var(--accent), 0.5); }
+    .feature-card:hover::after { opacity: 1; }
+    .feature-icon {
+      display: grid; place-items: center; width: 60px; height: 60px; border-radius: 18px;
+      color: rgb(var(--accent)); background: rgba(var(--accent), 0.1); border: 1px solid rgba(var(--accent), 0.28);
+      box-shadow: 0 0 30px -6px rgba(var(--accent), 0.7);
+      transition: transform .5s var(--ease);
+    }
+    .feature-card:hover .feature-icon { transform: rotate(-6deg) scale(1.08); }
+
+    /* ---------- Review Cards ---------- */
+    .review-card {
+      position: relative; display: flex; flex-direction: column; padding: 1.6rem; border-radius: 22px;
+      background: linear-gradient(180deg, rgba(255,255,255,0.05), rgba(255,255,255,0.015));
+      border: 1px solid rgba(255,255,255,0.07); backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px);
+      transition: transform .5s var(--ease), border-color .5s, box-shadow .5s var(--ease), opacity .8s var(--ease), translate .8s var(--ease);
+    }
+    .review-card:hover { transform: translateY(-5px); border-color: rgba(0,229,255,0.28); box-shadow: 0 25px 60px -30px rgba(0,229,255,0.45); }
+    .review-quote { position: absolute; top: 1.2rem; left: 1.3rem; color: rgba(255,255,255,0.06); }
+    .avatar {
+      display: grid; place-items: center; width: 46px; height: 46px; border-radius: 9999px; font-weight: 900; font-size: 1.1rem; color: #fff;
+      background: linear-gradient(135deg, var(--c1), var(--c2)); box-shadow: 0 0 0 2px rgba(255,255,255,0.08), 0 8px 20px -6px var(--c1);
+    }
+    .verified { display: inline-flex; align-items: center; gap: .25rem; font-size: .72rem; font-weight: 800; color: #34d399; }
+    .service-tag { font-size: .72rem; font-weight: 800; padding: .2rem .6rem; border-radius: 9999px; border: 1px solid; }
+
+    /* ---------- FAQ ---------- */
+    .faq-item {
+      border-radius: 18px; background: linear-gradient(180deg, rgba(255,255,255,0.045), rgba(255,255,255,0.015));
+      border: 1px solid rgba(255,255,255,0.07); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
+      transition: border-color .35s, box-shadow .35s, opacity .8s var(--ease), translate .8s var(--ease);
+    }
+    .faq-item.open { border-color: rgba(0,229,255,0.3); box-shadow: 0 20px 50px -30px rgba(0,229,255,0.5); }
+    .faq-btn { display: flex; width: 100%; align-items: center; justify-content: space-between; gap: 1rem; padding: 1.25rem 1.4rem; text-align: right; }
+    .faq-icon {
+      display: grid; place-items: center; width: 34px; height: 34px; border-radius: 10px; flex-shrink: 0; color: var(--cyan);
+      background: rgba(0,229,255,0.08); border: 1px solid rgba(0,229,255,0.2); transition: transform .4s var(--ease), background .3s;
+    }
+    .faq-item.open .faq-icon { transform: rotate(180deg); background: rgba(0,229,255,0.18); }
+    .faq-panel { display: grid; grid-template-rows: 0fr; transition: grid-template-rows .45s var(--ease); }
+    .faq-item.open .faq-panel { grid-template-rows: 1fr; }
+    .faq-panel > div { overflow: hidden; }
+
+    /* ---------- CTA Band ---------- */
+    .cta-band {
+      position: relative; overflow: hidden; padding: 2.5rem 2rem; border-radius: 32px;
+      background: linear-gradient(135deg, rgba(229,9,20,0.22), rgba(0,168,225,0.18) 55%, rgba(0,229,255,0.2));
+      border: 1px solid rgba(255,255,255,0.1); backdrop-filter: blur(20px);
+      transition: opacity .8s var(--ease), translate .8s var(--ease);
+    }
+    @media (min-width: 640px) { .cta-band { padding: 3rem 3.5rem; } }
+    .cta-band::before {
+      content: ""; position: absolute; inset: 0;
+      background: radial-gradient(60% 120% at 100% 0%, rgba(0,229,255,0.3), transparent 60%), radial-gradient(50% 120% at 0% 100%, rgba(229,9,20,0.35), transparent 60%);
+    }
+
+    /* ---------- Footer ---------- */
+    .footer-link { transition: color .2s; }
+    .footer-link:hover { color: var(--cyan); }
+    .pay-chip { padding: .45rem .75rem; border-radius: .6rem; color: #cfd6e4; background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.09); }
+
+    /* ---------- Floating WhatsApp (Bottom-Left) ---------- */
+    .wa-float {
+      position: fixed; left: 20px; bottom: 20px; z-index: 60; display: grid; place-items: center;
+      width: 62px; height: 62px; border-radius: 9999px; color: #fff;
+      background: linear-gradient(135deg, #25d366, #128c7e);
+      box-shadow: 0 12px 34px -6px rgba(37,211,102,0.75);
+      transition: transform .35s var(--ease);
+    }
+    .wa-float:hover { transform: scale(1.08) rotate(-6deg); }
+    @media (max-width: 640px) { .wa-float { width: 54px; height: 54px; left: 14px; bottom: 14px; } .wa-float svg { width: 28px; height: 28px; } }
+    .wa-ring { position: absolute; inset: 0; border-radius: 9999px; background: #25d366; opacity: .55; animation: waPulse 2.4s ease-out infinite; }
+    .wa-ring-2 { animation-delay: 1.2s; }
+    @keyframes waPulse { 0% { transform: scale(1); opacity: .5; } 100% { transform: scale(1.75); opacity: 0; } }
+    .wa-tooltip {
+      position: absolute; left: calc(100% + 12px); white-space: nowrap; padding: .45rem .8rem; border-radius: .7rem;
+      font-size: .85rem; font-weight: 800; color: #0b1220; background: #fff; box-shadow: 0 10px 30px -8px rgba(0,0,0,0.6);
+      opacity: 0; transform: translateX(-6px); pointer-events: none; transition: opacity .3s, transform .3s var(--ease);
+    }
+    .wa-float:hover .wa-tooltip { opacity: 1; transform: translateX(0); }
+
+    /* ---------- Scroll Reveal ---------- */
+    .reveal {
+      opacity: 0; translate: 0 26px;
+      transition:
+        opacity .8s var(--ease) var(--d, 0s),
+        translate .8s var(--ease) var(--d, 0s),
+        transform .5s var(--ease),
+        box-shadow .5s var(--ease),
+        border-color .5s;
+    }
+    .reveal.in { opacity: 1; translate: 0 0; }
+
+    /* ---------- Reduced Motion ---------- */
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation-duration: .001ms !important; animation-iteration-count: 1 !important; transition-duration: .001ms !important; }
+      html { scroll-behavior: auto !important; }
+      .reveal { opacity: 1; translate: none; }
+    }
+  </style>
+</head>
+
+<body class="bg-obsidian text-slate-200 font-sans antialiased overflow-x-hidden selection:bg-neon/30 selection:text-white">
+
+  <!-- ===== Ambient Background ===== -->
+  <div class="aurora" aria-hidden="true">
+    <span class="orb orb-cyan"></span>
+    <span class="orb orb-red"></span>
+    <span class="orb orb-blue"></span>
+    <span class="grid-overlay"></span>
+  </div>
+
+  <!-- ===================================================== -->
+  <!-- 1. NAVBAR                                              -->
+  <!-- ===================================================== -->
+  <header id="navbar" class="fixed top-0 inset-x-0 z-50 transition-all duration-500">
+    <nav class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div class="nav-shell mt-3 flex h-16 items-center justify-between rounded-2xl px-4 sm:px-5">
+        <!-- Brand Logo with graceful fallback -->
+        <a href="#top" class="group flex items-center gap-2.5" aria-label="Cinema Stream">
+          <img
+            src="logo.png"
+            alt="Cinema Stream Logo"
+            class="logo-img"
+            onerror="this.style.display='none'; this.nextElementSibling.style.display='grid';"
+          />
+          <span class="logo-mark" style="display:none;">
+            <i data-lucide="play" class="h-4 w-4 fill-current"></i>
+          </span>
+          <span dir="ltr" class="whitespace-nowrap font-latin text-[15px] font-black tracking-[0.18em] text-white sm:text-base">
+            CINEMA<span class="text-gradient-brand"> STREAM</span>
+          </span>
+        </a>
+
+        <!-- Desktop Links -->
+        <ul class="hidden items-center gap-1 whitespace-nowrap lg:flex">
+          <li><a href="#offers" class="nav-link">العروض</a></li>
+          <li><a href="#features" class="nav-link">المميزات</a></li>
+          <li><a href="#reviews" class="nav-link">آراء الزبناء</a></li>
+          <li><a href="#faq" class="nav-link">الأسئلة الشائعة</a></li>
+        </ul>
+
+        <div class="flex items-center gap-2">
+          <a href="#offers" class="btn-glow hidden whitespace-nowrap sm:inline-flex">
+            <i data-lucide="zap" class="h-4 w-4"></i>
+            اطلب الآن
+          </a>
+          <button id="menuBtn" class="grid h-10 w-10 place-items-center rounded-xl border border-white/10 bg-white/5 text-white lg:hidden" aria-label="القائمة" aria-expanded="false">
+            <i data-lucide="menu" class="h-5 w-5"></i>
+          </button>
+        </div>
+      </div>
+
+      <!-- Mobile Menu -->
+      <div id="mobileMenu" class="mobile-menu lg:hidden">
+        <div class="nav-shell mt-2 rounded-2xl p-3">
+          <a href="#offers" class="mobile-link"><i data-lucide="tag" class="h-4 w-4 text-neon"></i>العروض</a>
+          <a href="#features" class="mobile-link"><i data-lucide="sparkles" class="h-4 w-4 text-neon"></i>المميزات</a>
+          <a href="#reviews" class="mobile-link"><i data-lucide="message-square-heart" class="h-4 w-4 text-neon"></i>آراء الزبناء</a>
+          <a href="#faq" class="mobile-link"><i data-lucide="circle-help" class="h-4 w-4 text-neon"></i>الأسئلة الشائعة</a>
+          <a href="#offers" class="btn-glow mt-2 w-full justify-center">
+            <i data-lucide="zap" class="h-4 w-4"></i> اطلب الآن
+          </a>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <main id="top">
+
+    <!-- ===================================================== -->
+    <!-- 2. HERO                                                -->
+    <!-- ===================================================== -->
+    <section class="relative pt-32 pb-16 sm:pt-40 lg:pb-24">
+      <div class="mx-auto grid max-w-7xl items-center gap-14 px-4 sm:px-6 lg:grid-cols-2 lg:gap-10 lg:px-8">
+
+        <!-- Hero Copy -->
+        <div class="text-center lg:text-right">
+          <div class="reveal inline-flex items-center gap-2 rounded-full border border-neon/30 bg-neon/10 px-4 py-1.5 text-sm font-bold text-neon shadow-[0_0_30px_-8px_rgba(0,229,255,.7)]">
+            <span class="relative flex h-2 w-2">
+              <span class="absolute inline-flex h-full w-full animate-ping rounded-full bg-neon opacity-75"></span>
+              <span class="relative inline-flex h-2 w-2 rounded-full bg-neon"></span>
+            </span>
+            ⚡ تفعيل فوري • جودة 4K Ultra HD
+          </div>
+
+          <h1 class="reveal mt-6 text-4xl font-black leading-[1.35] text-white sm:text-5xl lg:text-[3.6rem]" style="--d:.08s">
+            السينما فـ دارك
+            <span class="text-gradient-hero">بأحسن ثمن فالمغرب</span>
+            🎬🍿
+          </h1>
+
+          <p class="reveal mx-auto mt-6 max-w-xl text-lg leading-relaxed text-slate-400 sm:text-xl lg:mx-0" style="--d:.16s">
+            استمتع بأقوى منصات الأفلام، المسلسلات، والقنوات العالمية فـ الهاتف، الحاسوب، و
+            <span dir="ltr" class="font-semibold text-slate-200">Smart TV</span>
+            بلا تقطيع.
+          </p>
+
+          <div class="reveal mt-9 flex flex-col items-center justify-center gap-3 sm:flex-row lg:justify-start" style="--d:.24s">
+            <a href="#offers" class="btn-hero group">
+              شوف العروض دابا
+              <i data-lucide="arrow-left" class="h-5 w-5 transition-transform group-hover:-translate-x-1"></i>
+            </a>
+            <a href="#" data-wa-general class="btn-ghost" target="_blank" rel="noopener">
+              <svg class="h-5 w-5 text-[#25D366]" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.47 14.38c-.3-.15-1.75-.86-2.02-.96-.27-.1-.47-.15-.67.15-.2.3-.77.96-.94 1.16-.17.2-.35.22-.64.07-.3-.15-1.25-.46-2.38-1.47-.88-.79-1.47-1.76-1.65-2.06-.17-.3-.02-.46.13-.6.13-.14.3-.35.45-.52.15-.18.2-.3.3-.5.1-.2.05-.37-.03-.52-.07-.15-.67-1.6-.92-2.2-.24-.58-.49-.5-.67-.5h-.57c-.2 0-.52.07-.8.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.21 3.08c.15.2 2.1 3.2 5.08 4.49.71.3 1.26.49 1.7.63.71.22 1.36.19 1.87.12.57-.09 1.75-.72 2-1.41.25-.7.25-1.29.17-1.41-.07-.13-.27-.2-.57-.35M12.05 21.5h-.01a9.4 9.4 0 0 1-4.8-1.32l-.34-.2-3.56.93.95-3.47-.22-.36a9.43 9.43 0 0 1-1.44-5.02c0-5.2 4.24-9.44 9.45-9.44 2.52 0 4.9.99 6.68 2.77a9.38 9.38 0 0 1 2.76 6.68c0 5.21-4.24 9.44-9.45 9.44m8.04-17.48A11.3 11.3 0 0 0 12.05.68C5.78.68.68 5.78.68 12.04c0 2 .52 3.96 1.52 5.68L.58 23.32l5.74-1.5a11.33 11.33 0 0 0 5.73 1.46c6.26 0 11.36-5.1 11.37-11.36 0-3.04-1.18-5.89-3.33-8.04"/></svg>
+              سولنا فالواتساب
+            </a>
+          </div>
+
+          <!-- Trust Stats -->
+          <dl class="reveal mx-auto mt-12 grid max-w-xl grid-cols-3 divide-x divide-x-reverse divide-white/10 rounded-2xl glass py-4 lg:mx-0" style="--d:.32s">
+            <div class="px-2 text-center">
+              <dt class="sr-only">زبناء</dt>
+              <dd class="flex items-center justify-center gap-1.5 text-xl font-black text-white sm:text-2xl">
+                <i data-lucide="users" class="h-5 w-5 text-neon"></i><span dir="ltr">+1500</span>
+              </dd>
+              <p class="mt-1 text-xs text-slate-400 sm:text-sm">زبون راضي</p>
+            </div>
+            <div class="px-2 text-center">
+              <dt class="sr-only">الدعم</dt>
+              <dd class="flex items-center justify-center gap-1.5 text-xl font-black text-white sm:text-2xl">
+                <i data-lucide="headphones" class="h-5 w-5 text-prime"></i><span dir="ltr">24/7</span>
+              </dd>
+              <p class="mt-1 text-xs text-slate-400 sm:text-sm">دعم متواصل</p>
+            </div>
+            <div class="px-2 text-center">
+              <dt class="sr-only">الضمان</dt>
+              <dd class="flex items-center justify-center gap-1.5 text-xl font-black text-white sm:text-2xl">
+                <i data-lucide="shield-check" class="h-5 w-5 text-gold"></i><span dir="ltr">100%</span>
+              </dd>
+              <p class="mt-1 text-xs text-slate-400 sm:text-sm">ضمان كامل المدة</p>
+            </div>
+          </dl>
+        </div>
+
+        <!-- Hero Visual -->
+        <div class="reveal relative mx-auto w-full max-w-xl" style="--d:.2s">
+          <div class="hero-halo" aria-hidden="true"></div>
+
+          <div class="screen-frame">
+            <div class="screen">
+              <!-- Fallback Cinematic Poster (shows while loading or if videos are missing) -->
+              <div class="screen-poster" aria-hidden="true">
+                <span class="beam beam-1"></span>
+                <span class="beam beam-2"></span>
+                <span class="poster-4k font-latin">4K</span>
+              </div>
+
+              <!-- Hero Showcase Videos Playlist (move1.mp4 -> move2.mp4) -->
+              <video
+                id="heroVideo1"
+                class="hero-video is-active"
+                src="move1.mp4"
+                autoplay
+                muted
+                playsinline
+                preload="auto"
+              ></video>
+              <video
+                id="heroVideo2"
+                class="hero-video"
+                src="move2.mp4"
+                muted
+                playsinline
+                preload="auto"
+              ></video>
+              <div class="screen-scrim" aria-hidden="true"></div>
+
+              <!-- Top Bar -->
+              <div class="absolute inset-x-0 top-0 z-10 flex items-center justify-between p-4">
+                <span class="flex items-center gap-1.5 rounded-full bg-crimson px-2.5 py-1 text-[11px] font-bold text-white">
+                  <span class="h-1.5 w-1.5 animate-pulse rounded-full bg-white"></span> LIVE
+                </span>
+                <div dir="ltr" class="flex items-center gap-1.5 font-latin text-[10px] font-extrabold">
+                  <span class="chip">4K UHD</span>
+                  <span class="chip">HDR10+</span>
+                  <span class="chip">DOLBY</span>
+                  <button type="button" id="muteToggleBtn" class="mute-btn" aria-label="تشغيل أو كتم الصوت">
+                    <i data-lucide="volume-x" class="h-4 w-4"></i>
+                  </button>
+                </div>
+              </div>
+
+              <!-- Play Button (visible when videos are unavailable) -->
+              <a id="heroPlayBtn" href="#offers" class="play-btn z-10" aria-label="استعراض العروض" style="opacity: 0; pointer-events: none;">
+                <i data-lucide="play" class="h-7 w-7 fill-current"></i>
+              </a>
+
+              <!-- Bottom Bar -->
+              <div class="absolute inset-x-0 bottom-0 z-10 p-4 sm:p-5">
+                <p dir="ltr" class="text-left font-latin text-[10px] font-bold tracking-[0.3em] text-neon">CINEMA STREAM ORIGINAL</p>
+                <p class="mt-1 text-right text-lg font-extrabold text-white sm:text-xl">ليلة سينما بجودة خيالية</p>
+                <div class="mt-3 h-1 overflow-hidden rounded-full bg-white/15">
+                  <div class="progress h-full rounded-full"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="screen-stand" aria-hidden="true"></div>
+
+          <!-- Floating Chips -->
+          <div class="float-card float-a">
+            <span class="grid h-9 w-9 place-items-center rounded-xl bg-neon/15 text-neon"><i data-lucide="zap" class="h-4 w-4"></i></span>
+            <div>
+              <p class="text-xs text-slate-400">التفعيل</p>
+              <p class="text-sm font-extrabold text-white">أقل من 5 دقائق</p>
+            </div>
+          </div>
+          <div class="float-card float-b">
+            <div class="flex -space-x-2 space-x-reverse">
+              <span class="avatar-xs" style="--c1:#E50914;--c2:#ff7a59">ي</span>
+              <span class="avatar-xs" style="--c1:#00A8E1;--c2:#00E5FF">س</span>
+              <span class="avatar-xs" style="--c1:#8B5CF6;--c2:#F5C451">ح</span>
+            </div>
+            <div>
+              <div class="flex text-gold">
+                <i data-lucide="star" class="h-3 w-3 fill-current"></i><i data-lucide="star" class="h-3 w-3 fill-current"></i><i data-lucide="star" class="h-3 w-3 fill-current"></i><i data-lucide="star" class="h-3 w-3 fill-current"></i><i data-lucide="star" class="h-3 w-3 fill-current"></i>
+              </div>
+              <p class="text-xs font-bold text-white"><span dir="ltr">4.9/5</span> تقييم الزبناء</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Devices Strip -->
+      <div class="reveal mx-auto mt-20 max-w-5xl px-4" style="--d:.1s">
+        <p class="text-center text-sm font-semibold text-slate-500">خدامة مزيان فـ جميع الأجهزة ديالك</p>
+        <div class="mt-5 flex flex-wrap items-center justify-center gap-x-8 gap-y-4 text-slate-400">
+          <span class="device-tag"><i data-lucide="tv" class="h-5 w-5"></i> Smart TV</span>
+          <span class="device-tag"><i data-lucide="smartphone" class="h-5 w-5"></i> Android</span>
+          <span class="device-tag"><i data-lucide="tablet-smartphone" class="h-5 w-5"></i> iPhone / iPad</span>
+          <span class="device-tag"><i data-lucide="laptop" class="h-5 w-5"></i> PC / Mac</span>
+          <span class="device-tag"><i data-lucide="box" class="h-5 w-5"></i> Android Box</span>
+          <span class="device-tag"><i data-lucide="cast" class="h-5 w-5"></i> Fire TV Stick</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================== -->
+    <!-- 3. OFFERS & PRICING                                    -->
+    <!-- ===================================================== -->
+    <section id="offers" class="relative py-20 sm:py-28">
+      <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div class="mx-auto max-w-2xl text-center">
+          <span class="section-eyebrow reveal"><i data-lucide="tag" class="h-4 w-4"></i> العروض</span>
+          <h2 class="reveal mt-4 text-3xl font-black text-white sm:text-5xl" style="--d:.06s">
+            اختار العرض <span class="text-gradient-hero">اللي كيناسبك</span>
+          </h2>
+          <p class="reveal mt-4 text-lg text-slate-400" style="--d:.12s">
+            اختار المدة، شوف الثمن مباشرة، وطلب فـ ثانية عبر واتساب. كلما طولتي المدة كلما وفرتي أكثر 💸
+          </p>
+        </div>
+
+        <!-- Cards rendered dynamically from CONFIG -->
+        <div id="offersGrid" class="mt-14 grid gap-6 lg:mt-20 lg:grid-cols-3 lg:items-stretch lg:gap-7"></div>
+
+        <div class="reveal mt-10 flex flex-wrap items-center justify-center gap-x-6 gap-y-3 text-sm text-slate-400">
+          <span class="flex items-center gap-2"><i data-lucide="lock" class="h-4 w-4 text-neon"></i> دفع آمن 100%</span>
+          <span class="flex items-center gap-2"><i data-lucide="refresh-ccw" class="h-4 w-4 text-neon"></i> تعويض فوري إلا وقع مشكل</span>
+          <span class="flex items-center gap-2"><i data-lucide="badge-check" class="h-4 w-4 text-neon"></i> حسابات أصلية وقانونية</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================== -->
+    <!-- 4. FEATURES                                            -->
+    <!-- ===================================================== -->
+    <section id="features" class="relative py-20 sm:py-28">
+      <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div class="mx-auto max-w-2xl text-center">
+          <span class="section-eyebrow reveal"><i data-lucide="sparkles" class="h-4 w-4"></i> المميزات</span>
+          <h2 class="reveal mt-4 text-3xl font-black text-white sm:text-5xl" style="--d:.06s">
+            علاش تختار <span dir="ltr" class="font-latin text-gradient-brand">Cinema Stream</span>؟
+          </h2>
+          <p class="reveal mt-4 text-lg text-slate-400" style="--d:.12s">ماشي غير اشتراك… تجربة سينما كاملة مع خدمة فالمستوى.</p>
+        </div>
+
+        <div class="mt-14 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+          <article class="feature-card reveal" style="--accent:0,229,255;--d:0s">
+            <div class="feature-icon"><i data-lucide="monitor-play" class="h-7 w-7"></i></div>
+            <h3 class="mt-6 text-xl font-extrabold text-white">جودة 4K صافية</h3>
+            <p class="mt-2 leading-relaxed text-slate-400">صورة واضحة بزاف بدقة Ultra HD و HDR، كأنك فالسينما بالضبط.</p>
+          </article>
+          <article class="feature-card reveal" style="--accent:0,168,225;--d:.08s">
+            <div class="feature-icon"><i data-lucide="monitor-smartphone" class="h-7 w-7"></i></div>
+            <h3 class="mt-6 text-xl font-extrabold text-white">خدامة فـ جميع الأجهزة</h3>
+            <p class="mt-2 leading-relaxed text-slate-400"><span dir="ltr">Smart TV</span>، Android، iOS و PC… تفرج فين ما بغيتي ووقتما بغيتي.</p>
+          </article>
+          <article class="feature-card reveal" style="--accent:229,9,20;--d:.16s">
+            <div class="feature-icon"><i data-lucide="timer" class="h-7 w-7"></i></div>
+            <h3 class="mt-6 text-xl font-extrabold text-white">تفعيل سريع فـ أقل من 5 دقائق</h3>
+            <p class="mt-2 leading-relaxed text-slate-400">من بعد الدفع كيوصلك الحساب ديالك مباشرة فالواتساب، بلا تسناي.</p>
+          </article>
+          <article class="feature-card reveal" style="--accent:245,196,81;--d:.24s">
+            <div class="feature-icon"><i data-lucide="shield-check" class="h-7 w-7"></i></div>
+            <h3 class="mt-6 text-xl font-extrabold text-white">ضمان ودعم فني طيلة المدة</h3>
+            <p class="mt-2 leading-relaxed text-slate-400">فريق الدعم معاك <span dir="ltr">24/7</span>، وأي مشكل كيتحل ولا كنعوضوك فوراً.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================== -->
+    <!-- 5. REVIEWS                                             -->
+    <!-- ===================================================== -->
+    <section id="reviews" class="relative py-20 sm:py-28">
+      <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div class="mx-auto max-w-2xl text-center">
+          <span class="section-eyebrow reveal"><i data-lucide="message-square-heart" class="h-4 w-4"></i> آراء الزبناء</span>
+          <h2 class="reveal mt-4 text-3xl font-black text-white sm:text-5xl" style="--d:.06s">
+            أكثر من <span class="text-gradient-hero" dir="ltr">+1500</span> مغربي واثقين فينا
+          </h2>
+          <div class="reveal mt-5 flex items-center justify-center gap-3" style="--d:.12s">
+            <div class="flex text-gold">
+              <i data-lucide="star" class="h-5 w-5 fill-current"></i><i data-lucide="star" class="h-5 w-5 fill-current"></i><i data-lucide="star" class="h-5 w-5 fill-current"></i><i data-lucide="star" class="h-5 w-5 fill-current"></i><i data-lucide="star" class="h-5 w-5 fill-current"></i>
+            </div>
+            <span class="text-slate-400"><b class="text-white" dir="ltr">4.9/5</b> من تقييمات حقيقية</span>
+          </div>
+        </div>
+
+        <!-- Rendered dynamically from CONFIG -->
+        <div id="reviewsGrid" class="mt-14 grid gap-5 md:grid-cols-2 lg:grid-cols-3"></div>
+      </div>
+    </section>
+
+    <!-- ===================================================== -->
+    <!-- 6. FAQ                                                 -->
+    <!-- ===================================================== -->
+    <section id="faq" class="relative py-20 sm:py-28">
+      <div class="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8">
+        <div class="text-center">
+          <span class="section-eyebrow reveal"><i data-lucide="circle-help" class="h-4 w-4"></i> الأسئلة الشائعة</span>
+          <h2 class="reveal mt-4 text-3xl font-black text-white sm:text-5xl" style="--d:.06s">عندك شي سؤال؟</h2>
+          <p class="reveal mt-4 text-lg text-slate-400" style="--d:.12s">هادو أكثر الأسئلة اللي كتوصلنا، وإلا ما لقيتيش الجواب سولنا فالواتساب.</p>
+        </div>
+
+        <!-- Rendered dynamically from CONFIG -->
+        <div id="faqList" class="mt-12 space-y-3"></div>
+      </div>
+    </section>
+
+    <!-- ===================================================== -->
+    <!-- FINAL CTA                                              -->
+    <!-- ===================================================== -->
+    <section class="relative pb-24">
+      <div class="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
+        <div class="cta-band reveal">
+          <div class="relative z-10 flex flex-col items-center gap-6 text-center lg:flex-row lg:justify-between lg:text-right">
+            <div>
+              <h3 class="text-2xl font-black text-white sm:text-4xl">واجد لليلة سينما فـ الدار؟ 🍿</h3>
+              <p class="mt-2 text-slate-300">اطلب دابا وتفعل ليك الحساب فـ أقل من 5 دقائق.</p>
+            </div>
+            <a href="#offers" class="btn-hero shrink-0">
+              اطلب الآن
+              <i data-lucide="arrow-left" class="h-5 w-5"></i>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ===================================================== -->
+  <!-- FOOTER                                                 -->
+  <!-- ===================================================== -->
+  <footer class="relative border-t border-white/5 bg-black/30 backdrop-blur-xl">
+    <div class="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8">
+      <div class="grid gap-10 md:grid-cols-3">
+        <div>
+          <a href="#top" class="flex items-center gap-2.5">
+            <img
+              src="logo.png"
+              alt="Cinema Stream Logo"
+              class="logo-img"
+              onerror="this.style.display='none'; this.nextElementSibling.style.display='grid';"
+            />
+            <span class="logo-mark" style="display:none;"><i data-lucide="play" class="h-4 w-4 fill-current"></i></span>
+            <span dir="ltr" class="font-latin font-black tracking-[0.18em] text-white">CINEMA<span class="text-gradient-brand"> STREAM</span></span>
+          </a>
+          <p class="mt-4 max-w-xs leading-relaxed text-slate-400">رقم 1 فـ اشتراكات الستريمينغ بجودة 4K فالمغرب. تفعيل فوري، ثمن مناسب، ودعم حقيقي.</p>
+        </div>
+
+        <div>
+          <h4 class="font-extrabold text-white">روابط سريعة</h4>
+          <ul class="mt-4 grid grid-cols-2 gap-2 text-slate-400">
+            <li><a href="#offers" class="footer-link">العروض</a></li>
+            <li><a href="#features" class="footer-link">المميزات</a></li>
+            <li><a href="#reviews" class="footer-link">آراء الزبناء</a></li>
+            <li><a href="#faq" class="footer-link">الأسئلة الشائعة</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 class="font-extrabold text-white">طرق الدفع</h4>
+          <div dir="ltr" class="mt-4 flex flex-wrap justify-end gap-2 font-latin text-xs font-extrabold">
+            <span class="pay-chip">CIH Bank</span>
+            <span class="pay-chip">CashPlus</span>
+            <span class="pay-chip">Wafacash</span>
+            <span class="pay-chip">Attijariwafa</span>
+            <span class="pay-chip">Barid Bank</span>
+          </div>
+          <a href="#" data-wa-general target="_blank" rel="noopener" class="mt-5 inline-flex items-center gap-2 text-sm font-bold text-[#25D366] hover:underline">
+            <i data-lucide="message-circle" class="h-4 w-4"></i> تواصل معنا فالواتساب
+          </a>
+        </div>
+      </div>
+
+      <div class="mt-12 flex flex-col items-center justify-between gap-3 border-t border-white/5 pt-6 text-sm text-slate-500 sm:flex-row">
+        <p>© <span id="year"></span> Cinema Stream. جميع الحقوق محفوظة.</p>
+        <p class="flex items-center gap-1.5">صُنع بـ <i data-lucide="heart" class="h-4 w-4 fill-current text-crimson"></i> فالمغرب 🇲🇦</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Floating WhatsApp Button -->
+  <a href="#" data-wa-general target="_blank" rel="noopener" class="wa-float" aria-label="تواصل معنا عبر واتساب">
+    <span class="wa-ring"></span>
+    <span class="wa-ring wa-ring-2"></span>
+    <svg class="relative h-8 w-8" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.47 14.38c-.3-.15-1.75-.86-2.02-.96-.27-.1-.47-.15-.67.15-.2.3-.77.96-.94 1.16-.17.2-.35.22-.64.07-.3-.15-1.25-.46-2.38-1.47-.88-.79-1.47-1.76-1.65-2.06-.17-.3-.02-.46.13-.6.13-.14.3-.35.45-.52.15-.18.2-.3.3-.5.1-.2.05-.37-.03-.52-.07-.15-.67-1.6-.92-2.2-.24-.58-.49-.5-.67-.5h-.57c-.2 0-.52.07-.8.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.21 3.08c.15.2 2.1 3.2 5.08 4.49.71.3 1.26.49 1.7.63.71.22 1.36.19 1.87.12.57-.09 1.75-.72 2-1.41.25-.7.25-1.29.17-1.41-.07-.13-.27-.2-.57-.35M12.05 21.5h-.01a9.4 9.4 0 0 1-4.8-1.32l-.34-.2-3.56.93.95-3.47-.22-.36a9.43 9.43 0 0 1-1.44-5.02c0-5.2 4.24-9.44 9.45-9.44 2.52 0 4.9.99 6.68 2.77a9.38 9.38 0 0 1 2.76 6.68c0 5.21-4.24 9.44-9.45 9.44m8.04-17.48A11.3 11.3 0 0 0 12.05.68C5.78.68.68 5.78.68 12.04c0 2 .52 3.96 1.52 5.68L.58 23.32l5.74-1.5a11.33 11.33 0 0 0 5.73 1.46c6.26 0 11.36-5.1 11.37-11.36 0-3.04-1.18-5.89-3.33-8.04"/></svg>
+    <span class="wa-tooltip">محتاج مساعدة؟</span>
+  </a>
+
+  <!-- Application Logic -->
+  <script>
+    /* =========================================================
+       Cinema Stream — Config + Interactions
+       ---------------------------------------------------------
+       ✏️ عدّل نمرة الواتساب والأثمنة فـ CONFIG لتحت
+       ========================================================= */
+    const CONFIG = {
+      // بدّل هاد الرقم بنمرتك ديال الواتساب (بلا + وبلا مسافات)
+      whatsappNumber: '212600000000',
+      currency: 'درهم',
+      generalMessage: 'السلام عليكم، بغيت نستافسر على العروض ديال Cinema Stream 🎬',
+
+      durations: [
+        { id: '1m',  label: '1 شهر',      months: 1  },
+        { id: '3m',  label: '3 أشهر',     months: 3  },
+        { id: '6m',  label: '6 أشهر',     months: 6  },
+        { id: '12m', label: 'سنة كاملة',  months: 12 },
+      ],
+
+      offers: [
+        {
+          id: 'netflix',
+          name: 'Netflix',
+          tagline: 'أفلام ومسلسلات حصرية بجودة 4K',
+          image: 'netflix.png',
+          icon: 'clapperboard',
+          popular: false,
+          defaultDuration: '12m',
+          theme: {
+            accent: '#E50914',
+            rgb: '229,9,20',
+            grad: 'linear-gradient(135deg, #E50914 0%, #FF3D57 100%)',
+            pillText: '#ffffff',
+            wordmark: 'color:#E50914;text-shadow:0 0 24px rgba(229,9,20,.6)',
+          },
+          // 120 DH / سنة — متناسقة مع الشهور
+          prices: { '1m': 25, '3m': 55, '6m': 85, '12m': 120 },
+          features: [
+            'جودة 4K Ultra HD + HDR',
+            'بلا تقطيع (Anti-Freeze)',
+            'Smart TV / الهاتف / PC',
+            'بروفايل خاص بيك',
+            'ضمان كامل المدة',
+          ],
+        },
+        {
+          id: 'prime',
+          name: 'Prime Video',
+          tagline: 'أقوى الإنتاجات العالمية والرياضة',
+          image: 'amazon.png',
+          icon: 'play',
+          popular: true,
+          defaultDuration: '12m',
+          theme: {
+            accent: '#00E5FF',
+            rgb: '0,200,240',
+            grad: 'linear-gradient(135deg, #00E5FF 0%, #00A8E1 100%)',
+            pillText: '#02131C',
+            wordmark: 'color:#00E5FF;text-shadow:0 0 24px rgba(0,229,255,.6)',
+          },
+          // 99 DH / سنة — متناسقة مع الشهور
+          prices: { '1m': 20, '3m': 45, '6m': 69, '12m': 99 },
+          features: [
+            'جودة 4K Ultra HD + Dolby',
+            'بلا تقطيع (Anti-Freeze)',
+            'Smart TV / الهاتف / PC',
+            'ترجمة عربية لجميع المحتوى',
+            'ضمان كامل المدة',
+          ],
+        },
+        {
+          id: 'iptv',
+          name: 'IPTV 4K Ultra',
+          tagline: '+20,000 قناة وفيلم ومسلسل',
+          image: 'iptv.png',
+          icon: 'tv',
+          popular: false,
+          defaultDuration: '12m',
+          theme: {
+            accent: '#C084FC',
+            rgb: '168,85,247',
+            grad: 'linear-gradient(135deg, #C084FC 0%, #F5C451 100%)',
+            pillText: '#1A0B2E',
+            wordmark: 'background:linear-gradient(90deg,#C084FC,#F5C451);-webkit-background-clip:text;background-clip:text;color:transparent',
+          },
+          // 99 DH / سنة — متناسقة مع الشهور
+          prices: { '1m': 20, '3m': 45, '6m': 69, '12m': 99 },
+          features: [
+            'قنوات 4K / FHD (رياضة، أفلام، أطفال)',
+            'سيرفر قوي بلا تقطيع (Anti-Freeze)',
+            'Smart TV / Android Box / الهاتف / PC',
+            'مكتبة VOD محدثة يومياً',
+            'ضمان كامل المدة',
+          ],
+        },
+      ],
+
+      reviews: [
+        { name: 'ياسين', city: 'الدار البيضاء', service: 'netflix', c1: '#E50914', c2: '#FF7A59',
+          text: 'والله ما كنت متيق حتى جربت. الجودة 4K صافية بزاف والتفعيل جا فـ 3 دقايق فقط. ناس معقولين 👌' },
+        { name: 'سلمى', city: 'الرباط', service: 'prime', c1: '#00A8E1', c2: '#00E5FF',
+          text: 'خديت Prime Video لعام كامل، كنتفرج فالتلفزة بلا حتى تقطيع. والدعم فالواتساب كيجاوبو دغيا، شكرا بزاف ❤️' },
+        { name: 'حمزة', city: 'طنجة', service: 'iptv', c1: '#8B5CF6', c2: '#F5C451',
+          text: 'الماتشات ديال البطولة والليغا كنشوفهم بلا لاغ نهائياً. أحسن IPTV جربت حتى لدابا، والثمن مناسب بزاف.' },
+        { name: 'مهدي', city: 'مراكش', service: 'netflix', c1: '#F43F5E', c2: '#E50914',
+          text: 'كنت خايف من النصب ولكن بصراحة ناس ثقة. خلصت بـ CashPlus وتفعل ليا الحساب فـ نفس اللحظة. ننصح بيهم 💯' },
+        { name: 'خولة', city: 'فاس', service: 'prime', c1: '#06B6D4', c2: '#3B82F6',
+          text: 'الدراري فرحانين بالرسوم المتحركة وأنا بالمسلسلات 😄 خدام فالتيليفون والتلفزة بجوج. جودة عالية وثمن مزيان.' },
+        { name: 'عمر', city: 'أكادير', service: 'iptv', c1: '#A855F7', c2: '#EC4899',
+          text: 'وقع ليا مشكل صغير فالإعدادات، صيفطت ليهم فالواتساب وحلوه ليا فـ دقيقتين. هادشي سميتو خدمة احترافية 🔥' },
+      ],
+
+      faq: [
+        { q: 'كيفاش كيدوز التفعيل؟',
+          a: 'ساهلة بزاف: كتختار العرض والمدة، كتضغط على "اطلب عبر واتساب"، كتخلص بالطريقة اللي بغيتي، ومن بعد كيوصلك الحساب ديالك مع شرح الاستعمال فـ أقل من 5 دقائق.' },
+        { q: 'واش خدامة فالتلفزة (Smart TV)؟',
+          a: 'إيه، خدامة فـ جميع أنواع Smart TV (Samsung, LG, Android TV...)، وحتى Android Box و Fire TV Stick، بالإضافة للهاتف (Android / iPhone) والحاسوب. وإلا احتجتي مساعدة فالتثبيت فريقنا كيعاونك خطوة بخطوة.' },
+        { q: 'شنو هي طرق الدفع المتوفرة؟',
+          a: 'كنقبلو التحويل البنكي عبر CIH Bank و Attijariwafa و Barid Bank، وكذلك الدفع عبر CashPlus و Wafacash. اختار اللي ساهلة عليك.' },
+        { q: 'واش كاين ضمان إلا وقع شي مشكل؟',
+          a: 'أكيد! كل اشتراك عندو ضمان طيلة المدة ديالو. إلا وقع أي مشكل، فريق الدعم كيتدخل فوراً عبر الواتساب ويحلو، ولا كنعوضوك بحساب جديد بلا حتى شي مصاريف إضافية.' },
+      ],
+    };
+
+    /* =========================================================
+       Helper Functions
+       ========================================================= */
+    const $ = (sel, ctx = document) => ctx.querySelector(sel);
+    const $$ = (sel, ctx = document) => [...ctx.querySelectorAll(sel)];
+
+    const waLink = (message) =>
+      `https://wa.me/${CONFIG.whatsappNumber}?text=${encodeURIComponent(message)}`;
+
+    const getDuration = (id) => CONFIG.durations.find((d) => d.id === id);
+
+    /** Calculate percentage saved compared to paying monthly */
+    function savingsPercent(offer, durationId) {
+      const d = getDuration(durationId);
+      if (!d) return 0;
+      const full = offer.prices['1m'] * d.months;
+      const price = offer.prices[durationId];
+      return full > price ? Math.round((1 - price / full) * 100) : 0;
+    }
+
+    /** Build pre-filled WhatsApp order message */
+    function buildOrderMessage(offer, durationId) {
+      const d = getDuration(durationId);
+      const price = offer.prices[durationId];
+      return `السلام عليكم، بغيت نطلب عرض ${offer.name} لمدة ${d.label} بثمن ${price} ${CONFIG.currency}`;
+    }
+
+    /* ---------- Render: Offers ---------- */
+    function renderOffers() {
+      const grid = $('#offersGrid');
+      if (!grid) return;
+
+      grid.innerHTML = CONFIG.offers.map((o, i) => {
+        const t = o.theme;
+        const pills = CONFIG.durations.map((d) => {
+          const save = savingsPercent(o, d.id);
+          return `
+            <button type="button" role="radio" class="pill" data-duration="${d.id}"
+              aria-checked="${d.id === o.defaultDuration}" tabindex="${d.id === o.defaultDuration ? 0 : -1}">
+              ${d.months === 12 && save > 0 ? `<span class="pill-save" dir="ltr">-${save}%</span>` : ''}
+              ${d.label}
+            </button>`;
+        }).join('');
+
+        const features = o.features.map((f) => `
+          <li class="flex items-start gap-3">
+            <span class="feature-check mt-0.5"><i data-lucide="check" class="h-3.5 w-3.5" stroke-width="3"></i></span>
+            <span class="text-slate-300">${f}</span>
+          </li>`).join('');
+
+        return `
+          <article class="offer-card reveal ${o.popular ? 'is-popular' : ''}" data-offer="${o.id}"
+            style="--rgb:${t.rgb};--accent:${t.accent};--grad:${t.grad};--pill-text:${t.pillText};--d:${i * 0.1}s">
+
+            ${o.popular ? `<span class="popular-ribbon"><i data-lucide="crown" class="h-4 w-4"></i> الأكثر طلباً</span>` : ''}
+
+            <header class="flex items-center gap-4">
+              <span class="brand-tile">
+                <img
+                  src="${o.image}"
+                  alt="${o.name}"
+                  class="brand-logo"
+                  onerror="this.style.display='none'; this.nextElementSibling.style.display='grid';"
+                />
+                <span class="brand-fallback">
+                  <i data-lucide="${o.icon}" class="h-6 w-6 ${o.icon === 'play' ? 'fill-current' : ''}"></i>
+                </span>
+              </span>
+              <div class="min-w-0">
+                <h3 dir="ltr" class="text-right font-latin text-2xl font-black tracking-tight" style="${t.wordmark}">${o.name}</h3>
+                <p class="mt-0.5 text-sm text-slate-400">${o.tagline}</p>
+              </div>
+            </header>
+
+            <div class="mt-7">
+              <p class="mb-2.5 text-xs font-bold text-slate-500">اختار المدة:</p>
+              <div class="duration-group" role="radiogroup" aria-label="مدة الاشتراك ${o.name}">${pills}</div>
+            </div>
+
+            <div class="mt-7 rounded-2xl border border-white/5 bg-black/20 p-5">
+              <div class="price-wrap flex items-end gap-2">
+                <span class="price-num text-6xl sm:text-[4.2rem]" data-price>0</span>
+                <div class="pb-1.5">
+                  <span class="block text-lg font-extrabold text-white">${CONFIG.currency}</span>
+                  <span class="block text-xs font-semibold text-slate-400" data-duration-label></span>
+                </div>
+                <del class="mr-auto pb-2 text-sm font-bold text-slate-500" data-old-price dir="ltr"></del>
+              </div>
+              <div class="mt-3 flex flex-wrap items-center gap-2 text-xs text-slate-400">
+                <span>≈ <b class="text-slate-200" data-per-month></b> ${CONFIG.currency} / الشهر</span>
+                <span class="save-badge" data-save><i data-lucide="trending-down" class="h-3 w-3"></i><span></span></span>
+              </div>
+            </div>
+
+            <ul class="mt-7 flex-1 space-y-3.5 text-[15px]">${features}</ul>
+
+            <a class="btn-order mt-8" data-order target="_blank" rel="noopener">
+              <svg class="relative h-5 w-5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.47 14.38c-.3-.15-1.75-.86-2.02-.96-.27-.1-.47-.15-.67.15-.2.3-.77.96-.94 1.16-.17.2-.35.22-.64.07-.3-.15-1.25-.46-2.38-1.47-.88-.79-1.47-1.76-1.65-2.06-.17-.3-.02-.46.13-.6.13-.14.3-.35.45-.52.15-.18.2-.3.3-.5.1-.2.05-.37-.03-.52-.07-.15-.67-1.6-.92-2.2-.24-.58-.49-.5-.67-.5h-.57c-.2 0-.52.07-.8.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.21 3.08c.15.2 2.1 3.2 5.08 4.49.71.3 1.26.49 1.7.63.71.22 1.36.19 1.87.12.57-.09 1.75-.72 2-1.41.25-.7.25-1.29.17-1.41-.07-.13-.27-.2-.57-.35M12.05 21.5h-.01a9.4 9.4 0 0 1-4.8-1.32l-.34-.2-3.56.93.95-3.47-.22-.36a9.43 9.43 0 0 1-1.44-5.02c0-5.2 4.24-9.44 9.45-9.44 2.52 0 4.9.99 6.68 2.77a9.38 9.38 0 0 1 2.76 6.68c0 5.21-4.24 9.44-9.45 9.44m8.04-17.48A11.3 11.3 0 0 0 12.05.68C5.78.68.68 5.78.68 12.04c0 2 .52 3.96 1.52 5.68L.58 23.32l5.74-1.5a11.33 11.33 0 0 0 5.73 1.46c6.26 0 11.36-5.1 11.37-11.36 0-3.04-1.18-5.89-3.33-8.04"/></svg>
+              <span class="relative">اطلب عبر واتساب</span>
+            </a>
+            <p class="mt-3 text-center text-xs text-slate-500">
+              <i data-lucide="zap" class="inline h-3 w-3 text-gold"></i> تفعيل فـ أقل من 5 دقائق
+            </p>
+          </article>`;
+      }).join('');
+
+      CONFIG.offers.forEach((o) => updateCard(o.id, o.defaultDuration, false));
+    }
+
+    /* ---------- Price Counter Animation ---------- */
+    const tweens = new WeakMap();
+    function animateNumber(el, to, duration = 550) {
+      const from = Number(el.textContent) || 0;
+      cancelAnimationFrame(tweens.get(el));
+      if (from === to || window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        el.textContent = to;
+        return;
+      }
+      const start = performance.now();
+      const step = (now) => {
+        const p = Math.min((now - start) / duration, 1);
+        const eased = 1 - Math.pow(1 - p, 3);
+        el.textContent = Math.round(from + (to - from) * eased);
+        if (p < 1) tweens.set(el, requestAnimationFrame(step));
+      };
+      tweens.set(el, requestAnimationFrame(step));
+    }
+
+    function updateCard(offerId, durationId, animate = true) {
+      const offer = CONFIG.offers.find((o) => o.id === offerId);
+      const card = $(`[data-offer="${offerId}"]`);
+      if (!offer || !card) return;
+
+      const d = getDuration(durationId);
+      const price = offer.prices[durationId];
+      const save = savingsPercent(offer, durationId);
+      const fullPrice = offer.prices['1m'] * d.months;
+
+      $$('.pill', card).forEach((p) => {
+        const active = p.dataset.duration === durationId;
+        p.setAttribute('aria-checked', active);
+        p.tabIndex = active ? 0 : -1;
+      });
+
+      const priceEl = $('[data-price]', card);
+      if (animate) {
+        const wrap = $('.price-wrap', card);
+        wrap.classList.remove('swap');
+        void wrap.offsetWidth;
+        wrap.classList.add('swap');
+        animateNumber(priceEl, price);
+      } else {
+        priceEl.textContent = price;
+      }
+
+      $('[data-duration-label]', card).textContent = `لمدة ${d.label}`;
+      $('[data-per-month]', card).textContent = Math.round(price / d.months);
+
+      const oldEl = $('[data-old-price]', card);
+      oldEl.textContent = save > 0 ? `${fullPrice} DH` : '';
+
+      const saveEl = $('[data-save]', card);
+      saveEl.classList.toggle('hidden-soft', save === 0);
+      $('span', saveEl).textContent = save > 0 ? `وفّر ${save}% (${fullPrice - price} ${CONFIG.currency})` : '';
+
+      $('[data-order]', card).href = waLink(buildOrderMessage(offer, durationId));
+    }
+
+    function bindOffers() {
+      const grid = $('#offersGrid');
+      if (!grid) return;
+
+      grid.addEventListener('click', (e) => {
+        const pill = e.target.closest('.pill');
+        if (!pill) return;
+        const card = pill.closest('[data-offer]');
+        if (!card || pill.getAttribute('aria-checked') === 'true') return;
+        updateCard(card.dataset.offer, pill.dataset.duration);
+      });
+
+      grid.addEventListener('keydown', (e) => {
+        const pill = e.target.closest('.pill');
+        if (!pill || !['ArrowLeft', 'ArrowRight', 'Home', 'End'].includes(e.key)) return;
+        e.preventDefault();
+        const pills = $$('.pill', pill.parentElement);
+        let i = pills.indexOf(pill);
+        if (e.key === 'ArrowLeft') i = (i + 1) % pills.length;
+        if (e.key === 'ArrowRight') i = (i - 1 + pills.length) % pills.length;
+        if (e.key === 'Home') i = 0;
+        if (e.key === 'End') i = pills.length - 1;
+        pills[i].focus();
+        pills[i].click();
+      });
+    }
+
+    /* ---------- Render: Reviews ---------- */
+    function renderReviews() {
+      const grid = $('#reviewsGrid');
+      if (!grid) return;
+
+      const stars = Array(5).fill('<i data-lucide="star" class="h-4 w-4 fill-current"></i>').join('');
+      grid.innerHTML = CONFIG.reviews.map((r, i) => {
+        const offer = CONFIG.offers.find((o) => o.id === r.service);
+        return `
+          <figure class="review-card reveal" style="--d:${(i % 3) * 0.08}s">
+            <i data-lucide="quote" class="review-quote h-12 w-12"></i>
+            <div class="flex text-gold drop-shadow-[0_0_8px_rgba(245,196,81,.45)]">${stars}</div>
+            <blockquote class="mt-4 flex-1 text-[15.5px] leading-loose text-slate-300">"${r.text}"</blockquote>
+            <figcaption class="mt-6 flex items-center gap-3 border-t border-white/5 pt-5">
+              <span class="avatar" style="--c1:${r.c1};--c2:${r.c2}">${r.name.charAt(0)}</span>
+              <div class="min-w-0 flex-1">
+                <p class="font-extrabold text-white">${r.name} <span class="text-sm font-semibold text-slate-500">• ${r.city}</span></p>
+                <span class="verified">زبون موثق ✅</span>
+              </div>
+              <span class="service-tag font-latin" dir="ltr" style="color:${offer.theme.accent};border-color:rgba(${offer.theme.rgb},.35);background:rgba(${offer.theme.rgb},.08)">${offer.name}</span>
+            </figcaption>
+          </figure>`;
+      }).join('');
+    }
+
+    /* ---------- Render: FAQ ---------- */
+    function renderFaq() {
+      const list = $('#faqList');
+      if (!list) return;
+
+      list.innerHTML = CONFIG.faq.map((f, i) => `
+        <div class="faq-item reveal ${i === 0 ? 'open' : ''}" style="--d:${i * 0.06}s">
+          <button class="faq-btn" aria-expanded="${i === 0}" aria-controls="faq-${i}" id="faq-btn-${i}">
+            <span class="text-base font-extrabold text-white sm:text-lg">${f.q}</span>
+            <span class="faq-icon"><i data-lucide="chevron-down" class="h-4 w-4"></i></span>
+          </button>
+          <div class="faq-panel" id="faq-${i}" role="region" aria-labelledby="faq-btn-${i}">
+            <div><p class="px-6 pb-6 leading-loose text-slate-400">${f.a}</p></div>
+          </div>
+        </div>`).join('');
+
+      list.addEventListener('click', (e) => {
+        const btn = e.target.closest('.faq-btn');
+        if (!btn) return;
+        const item = btn.parentElement;
+        const willOpen = !item.classList.contains('open');
+        $$('.faq-item', list).forEach((el) => {
+          el.classList.remove('open');
+          $('.faq-btn', el).setAttribute('aria-expanded', 'false');
+        });
+        if (willOpen) {
+          item.classList.add('open');
+          btn.setAttribute('aria-expanded', 'true');
+        }
+      });
+    }
+
+    /* ---------- Navbar, Mobile Menu & Scroll-Spy ---------- */
+    function initNavbar() {
+      const nav = $('#navbar');
+      if (nav) {
+        const onScroll = () => nav.classList.toggle('scrolled', window.scrollY > 12);
+        onScroll();
+        window.addEventListener('scroll', onScroll, { passive: true });
+      }
+
+      // Mobile menu toggle
+      const btn = $('#menuBtn');
+      const menu = $('#mobileMenu');
+      if (btn && menu) {
+        const setOpen = (open) => {
+          menu.classList.toggle('open', open);
+          btn.setAttribute('aria-expanded', open);
+          btn.innerHTML = `<i data-lucide="${open ? 'x' : 'menu'}" class="h-5 w-5"></i>`;
+          if (window.lucide) lucide.createIcons();
+        };
+        btn.addEventListener('click', () => setOpen(!menu.classList.contains('open')));
+        $$('a', menu).forEach((a) => a.addEventListener('click', () => setOpen(false)));
+      }
+
+      // Scroll-spy for desktop nav links
+      const links = $$('.nav-link');
+      if (links.length && 'IntersectionObserver' in window) {
+        const spy = new IntersectionObserver((entries) => {
+          entries.forEach((en) => {
+            if (!en.isIntersecting) return;
+            links.forEach((l) => l.classList.toggle('active', l.getAttribute('href') === `#${en.target.id}`));
+          });
+        }, { rootMargin: '-45% 0px -50% 0px' });
+
+        ['offers', 'features', 'reviews', 'faq'].forEach((id) => {
+          const section = document.getElementById(id);
+          if (section) spy.observe(section);
+        });
+      }
+    }
+
+    /* ---------- Scroll Reveal Animations ---------- */
+    function initReveal() {
+      const items = $$('.reveal');
+      if (!items.length) return;
+
+      if (!('IntersectionObserver' in window)) {
+        items.forEach((el) => el.classList.add('in'));
+        return;
+      }
+
+      const io = new IntersectionObserver((entries) => {
+        entries.forEach((en) => {
+          if (en.isIntersecting) {
+            en.target.classList.add('in');
+            io.unobserve(en.target);
+          }
+        });
+      }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+
+      items.forEach((el) => io.observe(el));
+    }
+
+    /* ---------- Hero Video Playlist (move1.mp4 -> move2.mp4) ---------- */
+    function initHeroVideo() {
+      const v1 = $('#heroVideo1');
+      const v2 = $('#heroVideo2');
+      const muteBtn = $('#muteToggleBtn');
+      const playBtn = $('#heroPlayBtn');
+      if (!v1 || !v2 || !muteBtn) return;
+
+      const videos = [v1, v2];
+      const failed = new Set();
+      let activeIndex = 0;
+
+      // Switch smoothly to the next available video without stopping
+      const playNext = () => {
+        if (failed.size >= videos.length) return;
+        const nextIndex = (activeIndex + 1) % videos.length;
+        const targetIndex = failed.has(nextIndex) ? activeIndex : nextIndex;
+        const current = videos[activeIndex];
+        const next = videos[targetIndex];
+
+        if (current !== next) {
+          current.classList.remove('is-active');
+          current.pause();
+        }
+
+        activeIndex = targetIndex;
+        next.currentTime = 0;
+        next.classList.add('is-active');
+        next.play().catch(() => {});
+      };
+
+      videos.forEach((vid, idx) => {
+        vid.addEventListener('ended', playNext);
+
+        vid.addEventListener('error', () => {
+          failed.add(idx);
+          vid.style.display = 'none';
+
+          if (failed.size >= videos.length) {
+            // Both videos unavailable: show fallback poster & play button
+            muteBtn.style.display = 'none';
+            if (playBtn) {
+              playBtn.style.opacity = '1';
+              playBtn.style.pointerEvents = 'auto';
+            }
+          } else if (idx === activeIndex) {
+            playNext();
+          }
+        });
+      });
+
+      // Toggle mute across both videos simultaneously
+      muteBtn.addEventListener('click', () => {
+        const nextMuted = !v1.muted;
+        videos.forEach((vid) => { vid.muted = nextMuted; });
+        muteBtn.innerHTML = `<i data-lucide="${nextMuted ? 'volume-x' : 'volume-2'}" class="h-4 w-4"></i>`;
+        if (window.lucide) lucide.createIcons();
+      });
+    }
+
+    /* ---------- Init ---------- */
+    document.addEventListener('DOMContentLoaded', () => {
+      try {
+        renderOffers();
+        renderReviews();
+        renderFaq();
+        bindOffers();
+
+        $$('[data-wa-general]').forEach((a) => (a.href = waLink(CONFIG.generalMessage)));
+        const yearEl = $('#year');
+        if (yearEl) yearEl.textContent = new Date().getFullYear();
+
+        if (window.lucide) lucide.createIcons();
+        initNavbar();
+        initReveal();
+        initHeroVideo();
+      } catch (err) {
+        console.error('Initialization error:', err);
+      }
+    });
+  </script>
+</body>
+</html>
