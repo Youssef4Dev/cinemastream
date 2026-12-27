@@ -953,69 +953,11 @@
       whatsappNumber: '212722931626',
       currency: 'درهم',
       generalMessage: 'السلام عليكم، بغيت نستافسر على العروض ديال Cinema Stream 🎬',
-
-      durations: [
-        { id: '1m',  label: '1 شهر',      months: 1  },
-        { id: '3m',  label: '3 أشهر',     months: 3  },
-        { id: '6m',  label: '6 أشهر',     months: 6  },
-        { id: '12m', label: 'سنة كاملة',  months: 12 },
-      ],
-
-      offers: [
-        {
-          id: 'netflix',
-          name: 'Netflix',
-          tagline: 'أفلام ومسلسلات حصرية بجودة 4K',
-          image: 'netflix.png',
-          icon: 'clapperboard',
-          popular: false,
-          defaultDuration: '12m',
-          theme: {
-            accent: '#E50914',
-            rgb: '229,9,20',
-            grad: 'linear-gradient(135deg, #E50914 0%, #FF3D57 100%)',
-            pillText: '#ffffff',
-            wordmark: 'color:#E50914;text-shadow:0 0 24px rgba(229,9,20,.6)',
-          },
-          // 120 DH / سنة — متناسقة مع الشهور
-          prices: { '1m': 25, '3m': 55, '6m': 85, '12m': 120 },
-          features: [
-            'جودة 4K Ultra HD + HDR',
-            'بلا تقطيع (Anti-Freeze)',
-            'Smart TV / الهاتف / PC',
-            'بروفايل خاص بيك',
-            'ضمان كامل المدة',
-          ],
-        },
-        {
-          id: 'prime',
-          name: 'Prime Video',
-          tagline: 'أقوى الإنتاجات العالمية والرياضة',
-          image: 'amazon.png',
-          icon: 'play',
-          popular: true,
-          defaultDuration: '12m',
-          theme: {
-            accent: '#00E5FF',
-            rgb: '0,200,240',
-            grad: 'linear-gradient(135deg, #00E5FF 0%, #00A8E1 100%)',
-            pillText: '#02131C',
-            wordmark: 'color:#00E5FF;text-shadow:0 0 24px rgba(0,229,255,.6)',
-          },
-          // 99 DH / سنة — متناسقة مع الشهور
-          prices: { '1m': 20, '3m': 45, '6m': 69, '12m': 99 },
-          features: [
-            'جودة 4K Ultra HD + Dolby',
-            'بلا تقطيع (Anti-Freeze)',
-            'Smart TV / الهاتف / PC',
-            'ترجمة عربية لجميع المحتوى',
-            'ضمان كامل المدة',
-          ],
-        },
+// ... existing code ... -->
         {
           id: 'iptv',
-          name: 'IPTV 4K Ultra',
-          tagline: '+20,000 قناة وفيلم ومسلسل',
+          name: 'IPTV Strong 8K',
+          tagline: 'سيرفر Strong 8K الأصلي • +26,000 قناة و +180,000 فيلم ومسلسل',
           image: 'iptv.png',
           icon: 'tv',
           popular: false,
@@ -1027,14 +969,14 @@
             pillText: '#1A0B2E',
             wordmark: 'background:linear-gradient(90deg,#C084FC,#F5C451);-webkit-background-clip:text;background-clip:text;color:transparent',
           },
-          // 99 DH / سنة — متناسقة مع الشهور
-          prices: { '1m': 20, '3m': 45, '6m': 69, '12m': 99 },
+          // أثمنة تنافسية ومربحة لـ Strong 8K (1 شهر، 3 أشهر، 6 أشهر، سنة كاملة)
+          prices: { '1m': 59, '3m': 109, '6m': 169, '12m': 239 },
           features: [
-            'قنوات 4K / FHD (رياضة، أفلام، أطفال)',
-            'سيرفر قوي بلا تقطيع (Anti-Freeze)',
-            'Smart TV / Android Box / الهاتف / PC',
-            'مكتبة VOD محدثة يومياً',
-            'ضمان كامل المدة',
+            'سيرفر Strong 8K الأصلي (ثابت 100% وقت الماتشات)',
+            'جميع قنوات الرياضة 4K (beIN Sports, Sky, DAZN, UFC)',
+            '+130,000 فيلم و +53,000 مسلسل (Netflix, Shahid, OSN)',
+            'خدام فـ Smart TV / Android Box / الهاتف / PC',
+            'ضمان كامل المدة + دعم فني 24/7',
           ],
         },
       ],
@@ -1052,11 +994,19 @@
           text: 'الدراري فرحانين بالرسوم المتحركة وأنا بالمسلسلات 😄 خدام فالتيليفون والتلفزة بجوج. جودة عالية وثمن مزيان.' },
         { name: 'عمر', city: 'أكادير', service: 'iptv', c1: '#A855F7', c2: '#EC4899',
           text: 'وقع ليا مشكل صغير فالإعدادات، صيفطت ليهم فالواتساب وحلوه ليا فـ دقيقتين. هادشي سميتو خدمة احترافية 🔥' },
+        { name: 'أمين', city: 'مكناس', service: 'iptv', c1: '#C084FC', c2: '#6366F1',
+          text: 'سيرفر Strong 8K ناضي بزاف! تفرجت فـ ماتش الشامبيونز ليغ فـ beIN Sports 4K بلا تقطيعة وحدة، كأنك فالتيران ⚽🔥' },
+        { name: 'رشيد', city: 'وجدة', service: 'iptv', c1: '#F5C451', c2: '#F97316',
+          text: 'خديت اشتراك عام ديال IPTV Strong 8K، فيه جميع القنوات المغربية والعالمية والأفلام الجديدة. ثمن هارب مقارنة بالسوق 👌' },
+        { name: 'نبيل', city: 'القنيطرة', service: 'iptv', c1: '#10B981', c2: '#06B6D4',
+          text: 'ما كنتش كنعرف نركب التطبيق فـ Smart TV ديال Samsung، عاونوني خطوة بخطوة فالواتساب حتى خدم كلشي 10/10 💯' },
       ],
 
       faq: [
         { q: 'كيفاش كيدوز التفعيل؟',
           a: 'ساهلة بزاف: كتختار العرض والمدة، كتضغط على "اطلب عبر واتساب"، كتخلص بالطريقة اللي بغيتي، ومن بعد كيوصلك الحساب ديالك مع شرح الاستعمال فـ أقل من 5 دقائق.' },
+        { q: 'شنو نوع السيرفر اللي كتخدمو بيه فـ IPTV؟',
+          a: 'كنخدمو بسيرفر Strong 8K الأصلي المعروف بالثبات ديالو القوي وقت الماتشات الكبار، كيضم أكثر من 26,000 قناة عالمية ورياضية بجودة 4K/8K، ومكتبة ضخمة فيها +130,000 فيلم و +53,000 مسلسل محدثة يومياً.' },
         { q: 'واش خدامة فالتلفزة (Smart TV)؟',
           a: 'إيه، خدامة فـ جميع أنواع Smart TV (Samsung, LG, Android TV...)، وحتى Android Box و Fire TV Stick، بالإضافة للهاتف (Android / iPhone) والحاسوب. وإلا احتجتي مساعدة فالتثبيت فريقنا كيعاونك خطوة بخطوة.' },
         { q: 'شنو هي طرق الدفع المتوفرة؟',
@@ -1065,401 +1015,4 @@
           a: 'أكيد! كل اشتراك عندو ضمان طيلة المدة ديالو. إلا وقع أي مشكل، فريق الدعم كيتدخل فوراً عبر الواتساب ويحلو، ولا كنعوضوك بحساب جديد بلا حتى شي مصاريف إضافية.' },
       ],
     };
-
-    /* =========================================================
-       Helper Functions
-       ========================================================= */
-    const $ = (sel, ctx = document) => ctx.querySelector(sel);
-    const $$ = (sel, ctx = document) => [...ctx.querySelectorAll(sel)];
-
-    const waLink = (message) =>
-      `https://wa.me/${CONFIG.whatsappNumber}?text=${encodeURIComponent(message)}`;
-
-    const getDuration = (id) => CONFIG.durations.find((d) => d.id === id);
-
-    /** Calculate percentage saved compared to paying monthly */
-    function savingsPercent(offer, durationId) {
-      const d = getDuration(durationId);
-      if (!d) return 0;
-      const full = offer.prices['1m'] * d.months;
-      const price = offer.prices[durationId];
-      return full > price ? Math.round((1 - price / full) * 100) : 0;
-    }
-
-    /** Build pre-filled WhatsApp order message */
-    function buildOrderMessage(offer, durationId) {
-      const d = getDuration(durationId);
-      const price = offer.prices[durationId];
-      return `السلام عليكم، بغيت نطلب عرض ${offer.name} لمدة ${d.label} بثمن ${price} ${CONFIG.currency}`;
-    }
-
-    /* ---------- Render: Offers ---------- */
-    function renderOffers() {
-      const grid = $('#offersGrid');
-      if (!grid) return;
-
-      grid.innerHTML = CONFIG.offers.map((o, i) => {
-        const t = o.theme;
-        const pills = CONFIG.durations.map((d) => {
-          const save = savingsPercent(o, d.id);
-          return `
-            <button type="button" role="radio" class="pill" data-duration="${d.id}"
-              aria-checked="${d.id === o.defaultDuration}" tabindex="${d.id === o.defaultDuration ? 0 : -1}">
-              ${d.months === 12 && save > 0 ? `<span class="pill-save" dir="ltr">-${save}%</span>` : ''}
-              ${d.label}
-            </button>`;
-        }).join('');
-
-        const features = o.features.map((f) => `
-          <li class="flex items-start gap-3">
-            <span class="feature-check mt-0.5"><i data-lucide="check" class="h-3.5 w-3.5" stroke-width="3"></i></span>
-            <span class="text-slate-300">${f}</span>
-          </li>`).join('');
-
-        return `
-          <article class="offer-card reveal ${o.popular ? 'is-popular' : ''}" data-offer="${o.id}"
-            style="--rgb:${t.rgb};--accent:${t.accent};--grad:${t.grad};--pill-text:${t.pillText};--d:${i * 0.1}s">
-
-            ${o.popular ? `<span class="popular-ribbon"><i data-lucide="crown" class="h-4 w-4"></i> الأكثر طلباً</span>` : ''}
-
-            <header class="flex items-center gap-4">
-              <span class="brand-tile">
-                <img
-                  src="${o.image}"
-                  alt="${o.name}"
-                  class="brand-logo"
-                  onerror="this.style.display='none'; this.nextElementSibling.style.display='grid';"
-                />
-                <span class="brand-fallback">
-                  <i data-lucide="${o.icon}" class="h-6 w-6 ${o.icon === 'play' ? 'fill-current' : ''}"></i>
-                </span>
-              </span>
-              <div class="min-w-0">
-                <h3 dir="ltr" class="text-right font-latin text-2xl font-black tracking-tight" style="${t.wordmark}">${o.name}</h3>
-                <p class="mt-0.5 text-sm text-slate-400">${o.tagline}</p>
-              </div>
-            </header>
-
-            <div class="mt-7">
-              <p class="mb-2.5 text-xs font-bold text-slate-500">اختار المدة:</p>
-              <div class="duration-group" role="radiogroup" aria-label="مدة الاشتراك ${o.name}">${pills}</div>
-            </div>
-
-            <div class="mt-7 rounded-2xl border border-white/5 bg-black/20 p-5">
-              <div class="price-wrap flex items-end gap-2">
-                <span class="price-num text-6xl sm:text-[4.2rem]" data-price>0</span>
-                <div class="pb-1.5">
-                  <span class="block text-lg font-extrabold text-white">${CONFIG.currency}</span>
-                  <span class="block text-xs font-semibold text-slate-400" data-duration-label></span>
-                </div>
-                <del class="mr-auto pb-2 text-sm font-bold text-slate-500" data-old-price dir="ltr"></del>
-              </div>
-              <div class="mt-3 flex flex-wrap items-center gap-2 text-xs text-slate-400">
-                <span>≈ <b class="text-slate-200" data-per-month></b> ${CONFIG.currency} / الشهر</span>
-                <span class="save-badge" data-save><i data-lucide="trending-down" class="h-3 w-3"></i><span></span></span>
-              </div>
-            </div>
-
-            <ul class="mt-7 flex-1 space-y-3.5 text-[15px]">${features}</ul>
-
-            <a class="btn-order mt-8" data-order target="_blank" rel="noopener">
-              <svg class="relative h-5 w-5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.47 14.38c-.3-.15-1.75-.86-2.02-.96-.27-.1-.47-.15-.67.15-.2.3-.77.96-.94 1.16-.17.2-.35.22-.64.07-.3-.15-1.25-.46-2.38-1.47-.88-.79-1.47-1.76-1.65-2.06-.17-.3-.02-.46.13-.6.13-.14.3-.35.45-.52.15-.18.2-.3.3-.5.1-.2.05-.37-.03-.52-.07-.15-.67-1.6-.92-2.2-.24-.58-.49-.5-.67-.5h-.57c-.2 0-.52.07-.8.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.21 3.08c.15.2 2.1 3.2 5.08 4.49.71.3 1.26.49 1.7.63.71.22 1.36.19 1.87.12.57-.09 1.75-.72 2-1.41.25-.7.25-1.29.17-1.41-.07-.13-.27-.2-.57-.35M12.05 21.5h-.01a9.4 9.4 0 0 1-4.8-1.32l-.34-.2-3.56.93.95-3.47-.22-.36a9.43 9.43 0 0 1-1.44-5.02c0-5.2 4.24-9.44 9.45-9.44 2.52 0 4.9.99 6.68 2.77a9.38 9.38 0 0 1 2.76 6.68c0 5.21-4.24 9.44-9.45 9.44m8.04-17.48A11.3 11.3 0 0 0 12.05.68C5.78.68.68 5.78.68 12.04c0 2 .52 3.96 1.52 5.68L.58 23.32l5.74-1.5a11.33 11.33 0 0 0 5.73 1.46c6.26 0 11.36-5.1 11.37-11.36 0-3.04-1.18-5.89-3.33-8.04"/></svg>
-              <span class="relative">اطلب عبر واتساب</span>
-            </a>
-            <p class="mt-3 text-center text-xs text-slate-500">
-              <i data-lucide="zap" class="inline h-3 w-3 text-gold"></i> تفعيل فـ أقل من 5 دقائق
-            </p>
-          </article>`;
-      }).join('');
-
-      CONFIG.offers.forEach((o) => updateCard(o.id, o.defaultDuration, false));
-    }
-
-    /* ---------- Price Counter Animation ---------- */
-    const tweens = new WeakMap();
-    function animateNumber(el, to, duration = 550) {
-      const from = Number(el.textContent) || 0;
-      cancelAnimationFrame(tweens.get(el));
-      if (from === to || window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-        el.textContent = to;
-        return;
-      }
-      const start = performance.now();
-      const step = (now) => {
-        const p = Math.min((now - start) / duration, 1);
-        const eased = 1 - Math.pow(1 - p, 3);
-        el.textContent = Math.round(from + (to - from) * eased);
-        if (p < 1) tweens.set(el, requestAnimationFrame(step));
-      };
-      tweens.set(el, requestAnimationFrame(step));
-    }
-
-    function updateCard(offerId, durationId, animate = true) {
-      const offer = CONFIG.offers.find((o) => o.id === offerId);
-      const card = $(`[data-offer="${offerId}"]`);
-      if (!offer || !card) return;
-
-      const d = getDuration(durationId);
-      const price = offer.prices[durationId];
-      const save = savingsPercent(offer, durationId);
-      const fullPrice = offer.prices['1m'] * d.months;
-
-      $$('.pill', card).forEach((p) => {
-        const active = p.dataset.duration === durationId;
-        p.setAttribute('aria-checked', active);
-        p.tabIndex = active ? 0 : -1;
-      });
-
-      const priceEl = $('[data-price]', card);
-      if (animate) {
-        const wrap = $('.price-wrap', card);
-        wrap.classList.remove('swap');
-        void wrap.offsetWidth;
-        wrap.classList.add('swap');
-        animateNumber(priceEl, price);
-      } else {
-        priceEl.textContent = price;
-      }
-
-      $('[data-duration-label]', card).textContent = `لمدة ${d.label}`;
-      $('[data-per-month]', card).textContent = Math.round(price / d.months);
-
-      const oldEl = $('[data-old-price]', card);
-      oldEl.textContent = save > 0 ? `${fullPrice} DH` : '';
-
-      const saveEl = $('[data-save]', card);
-      saveEl.classList.toggle('hidden-soft', save === 0);
-      $('span', saveEl).textContent = save > 0 ? `وفّر ${save}% (${fullPrice - price} ${CONFIG.currency})` : '';
-
-      $('[data-order]', card).href = waLink(buildOrderMessage(offer, durationId));
-    }
-
-    function bindOffers() {
-      const grid = $('#offersGrid');
-      if (!grid) return;
-
-      grid.addEventListener('click', (e) => {
-        const pill = e.target.closest('.pill');
-        if (!pill) return;
-        const card = pill.closest('[data-offer]');
-        if (!card || pill.getAttribute('aria-checked') === 'true') return;
-        updateCard(card.dataset.offer, pill.dataset.duration);
-      });
-
-      grid.addEventListener('keydown', (e) => {
-        const pill = e.target.closest('.pill');
-        if (!pill || !['ArrowLeft', 'ArrowRight', 'Home', 'End'].includes(e.key)) return;
-        e.preventDefault();
-        const pills = $$('.pill', pill.parentElement);
-        let i = pills.indexOf(pill);
-        if (e.key === 'ArrowLeft') i = (i + 1) % pills.length;
-        if (e.key === 'ArrowRight') i = (i - 1 + pills.length) % pills.length;
-        if (e.key === 'Home') i = 0;
-        if (e.key === 'End') i = pills.length - 1;
-        pills[i].focus();
-        pills[i].click();
-      });
-    }
-
-    /* ---------- Render: Reviews ---------- */
-    function renderReviews() {
-      const grid = $('#reviewsGrid');
-      if (!grid) return;
-
-      const stars = Array(5).fill('<i data-lucide="star" class="h-4 w-4 fill-current"></i>').join('');
-      grid.innerHTML = CONFIG.reviews.map((r, i) => {
-        const offer = CONFIG.offers.find((o) => o.id === r.service);
-        return `
-          <figure class="review-card reveal" style="--d:${(i % 3) * 0.08}s">
-            <i data-lucide="quote" class="review-quote h-12 w-12"></i>
-            <div class="flex text-gold drop-shadow-[0_0_8px_rgba(245,196,81,.45)]">${stars}</div>
-            <blockquote class="mt-4 flex-1 text-[15.5px] leading-loose text-slate-300">"${r.text}"</blockquote>
-            <figcaption class="mt-6 flex items-center gap-3 border-t border-white/5 pt-5">
-              <span class="avatar" style="--c1:${r.c1};--c2:${r.c2}">${r.name.charAt(0)}</span>
-              <div class="min-w-0 flex-1">
-                <p class="font-extrabold text-white">${r.name} <span class="text-sm font-semibold text-slate-500">• ${r.city}</span></p>
-                <span class="verified">زبون موثق ✅</span>
-              </div>
-              <span class="service-tag font-latin" dir="ltr" style="color:${offer.theme.accent};border-color:rgba(${offer.theme.rgb},.35);background:rgba(${offer.theme.rgb},.08)">${offer.name}</span>
-            </figcaption>
-          </figure>`;
-      }).join('');
-    }
-
-    /* ---------- Render: FAQ ---------- */
-    function renderFaq() {
-      const list = $('#faqList');
-      if (!list) return;
-
-      list.innerHTML = CONFIG.faq.map((f, i) => `
-        <div class="faq-item reveal ${i === 0 ? 'open' : ''}" style="--d:${i * 0.06}s">
-          <button class="faq-btn" aria-expanded="${i === 0}" aria-controls="faq-${i}" id="faq-btn-${i}">
-            <span class="text-base font-extrabold text-white sm:text-lg">${f.q}</span>
-            <span class="faq-icon"><i data-lucide="chevron-down" class="h-4 w-4"></i></span>
-          </button>
-          <div class="faq-panel" id="faq-${i}" role="region" aria-labelledby="faq-btn-${i}">
-            <div><p class="px-6 pb-6 leading-loose text-slate-400">${f.a}</p></div>
-          </div>
-        </div>`).join('');
-
-      list.addEventListener('click', (e) => {
-        const btn = e.target.closest('.faq-btn');
-        if (!btn) return;
-        const item = btn.parentElement;
-        const willOpen = !item.classList.contains('open');
-        $$('.faq-item', list).forEach((el) => {
-          el.classList.remove('open');
-          $('.faq-btn', el).setAttribute('aria-expanded', 'false');
-        });
-        if (willOpen) {
-          item.classList.add('open');
-          btn.setAttribute('aria-expanded', 'true');
-        }
-      });
-    }
-
-    /* ---------- Navbar, Mobile Menu & Scroll-Spy ---------- */
-    function initNavbar() {
-      const nav = $('#navbar');
-      if (nav) {
-        const onScroll = () => nav.classList.toggle('scrolled', window.scrollY > 12);
-        onScroll();
-        window.addEventListener('scroll', onScroll, { passive: true });
-      }
-
-      // Mobile menu toggle
-      const btn = $('#menuBtn');
-      const menu = $('#mobileMenu');
-      if (btn && menu) {
-        const setOpen = (open) => {
-          menu.classList.toggle('open', open);
-          btn.setAttribute('aria-expanded', open);
-          btn.innerHTML = `<i data-lucide="${open ? 'x' : 'menu'}" class="h-5 w-5"></i>`;
-          if (window.lucide) lucide.createIcons();
-        };
-        btn.addEventListener('click', () => setOpen(!menu.classList.contains('open')));
-        $$('a', menu).forEach((a) => a.addEventListener('click', () => setOpen(false)));
-      }
-
-      // Scroll-spy for desktop nav links
-      const links = $$('.nav-link');
-      if (links.length && 'IntersectionObserver' in window) {
-        const spy = new IntersectionObserver((entries) => {
-          entries.forEach((en) => {
-            if (!en.isIntersecting) return;
-            links.forEach((l) => l.classList.toggle('active', l.getAttribute('href') === `#${en.target.id}`));
-          });
-        }, { rootMargin: '-45% 0px -50% 0px' });
-
-        ['offers', 'features', 'reviews', 'faq'].forEach((id) => {
-          const section = document.getElementById(id);
-          if (section) spy.observe(section);
-        });
-      }
-    }
-
-    /* ---------- Scroll Reveal Animations ---------- */
-    function initReveal() {
-      const items = $$('.reveal');
-      if (!items.length) return;
-
-      if (!('IntersectionObserver' in window)) {
-        items.forEach((el) => el.classList.add('in'));
-        return;
-      }
-
-      const io = new IntersectionObserver((entries) => {
-        entries.forEach((en) => {
-          if (en.isIntersecting) {
-            en.target.classList.add('in');
-            io.unobserve(en.target);
-          }
-        });
-      }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
-
-      items.forEach((el) => io.observe(el));
-    }
-
-    /* ---------- Hero Video Playlist (move1.mp4 -> move2.mp4) ---------- */
-    function initHeroVideo() {
-      const v1 = $('#heroVideo1');
-      const v2 = $('#heroVideo2');
-      const muteBtn = $('#muteToggleBtn');
-      const playBtn = $('#heroPlayBtn');
-      if (!v1 || !v2 || !muteBtn) return;
-
-      const videos = [v1, v2];
-      const failed = new Set();
-      let activeIndex = 0;
-
-      // Switch smoothly to the next available video without stopping
-      const playNext = () => {
-        if (failed.size >= videos.length) return;
-        const nextIndex = (activeIndex + 1) % videos.length;
-        const targetIndex = failed.has(nextIndex) ? activeIndex : nextIndex;
-        const current = videos[activeIndex];
-        const next = videos[targetIndex];
-
-        if (current !== next) {
-          current.classList.remove('is-active');
-          current.pause();
-        }
-
-        activeIndex = targetIndex;
-        next.currentTime = 0;
-        next.classList.add('is-active');
-        next.play().catch(() => {});
-      };
-
-      videos.forEach((vid, idx) => {
-        vid.addEventListener('ended', playNext);
-
-        vid.addEventListener('error', () => {
-          failed.add(idx);
-          vid.style.display = 'none';
-
-          if (failed.size >= videos.length) {
-            // Both videos unavailable: show fallback poster & play button
-            muteBtn.style.display = 'none';
-            if (playBtn) {
-              playBtn.style.opacity = '1';
-              playBtn.style.pointerEvents = 'auto';
-            }
-          } else if (idx === activeIndex) {
-            playNext();
-          }
-        });
-      });
-
-      // Toggle mute across both videos simultaneously
-      muteBtn.addEventListener('click', () => {
-        const nextMuted = !v1.muted;
-        videos.forEach((vid) => { vid.muted = nextMuted; });
-        muteBtn.innerHTML = `<i data-lucide="${nextMuted ? 'volume-x' : 'volume-2'}" class="h-4 w-4"></i>`;
-        if (window.lucide) lucide.createIcons();
-      });
-    }
-
-    /* ---------- Init ---------- */
-    document.addEventListener('DOMContentLoaded', () => {
-      try {
-        renderOffers();
-        renderReviews();
-        renderFaq();
-        bindOffers();
-
-        $$('[data-wa-general]').forEach((a) => (a.href = waLink(CONFIG.generalMessage)));
-        const yearEl = $('#year');
-        if (yearEl) yearEl.textContent = new Date().getFullYear();
-
-        if (window.lucide) lucide.createIcons();
-        initNavbar();
-        initReveal();
-        initHeroVideo();
-      } catch (err) {
-        console.error('Initialization error:', err);
-      }
-    });
-  </script>
-</body>
-</html>
+// ... existing code ... -->
